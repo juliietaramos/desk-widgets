@@ -28,6 +28,10 @@
                 <span class="material-symbols-outlined icon-sm">schedule</span>
                 <span id="tab-clock">Hora</span>
             </button>
+            <button type="button" class="tab-btn" data-tab="pomodoro">
+                <span class="material-symbols-outlined icon-sm">timer</span>
+                <span id="tab-pomodoro">Pomodoro</span>
+            </button>
         </div>
 
         <label class="toggle-row">
@@ -38,6 +42,25 @@
         <div id="style-group">
             <label for="widgetStyle" id="lbl-style">Estilo visual</label>
             <select id="widgetStyle"></select>
+        </div>
+
+        <div id="pomodoro-settings" class="pomo-grid hidden">
+            <label>
+                <span id="lbl-focus-min">Estudio (min)</span>
+                <input type="number" id="focusMinutes" min="1" max="120" value="25">
+            </label>
+            <label>
+                <span id="lbl-short-min">Break corto (min)</span>
+                <input type="number" id="shortBreakMinutes" min="1" max="60" value="5">
+            </label>
+            <label>
+                <span id="lbl-long-min">Break largo (min)</span>
+                <input type="number" id="longBreakMinutes" min="1" max="90" value="15">
+            </label>
+            <label>
+                <span id="lbl-cycles">Breaks cortos antes del largo</span>
+                <input type="number" id="cyclesBeforeLong" min="1" max="12" value="4">
+            </label>
         </div>
 
         <label><span id="lbl-bg1">Color de fondo 1</span> <input type="color" id="bgColor1" value="#fce4ec"></label>
@@ -92,6 +115,25 @@
                 <span id="p-clock-date">Dom 22</span>
             </div>
             <div class="p-clock-time">01:23</div>
+        </div>
+
+        <div id="preview-pomodoro" class="preview-card preview-pomodoro hidden">
+            <div class="p-pomo-pills">
+                <span class="p-pill active" id="p-pomo-focus">Pomodoro</span>
+                <span class="p-pill" id="p-pomo-short">Break corto</span>
+                <span class="p-pill" id="p-pomo-long">Break largo</span>
+            </div>
+            <div class="p-pomo-time" id="p-pomo-time">25:00</div>
+            <div class="p-pomo-round" id="p-pomo-round">Ronda 1 / 4</div>
+            <div class="p-pomo-btn" id="p-pomo-start">START</div>
+            <div class="p-pomo-controls">
+                <span class="p-circle"><span class="material-symbols-outlined icon-sm">refresh</span></span>
+                <span class="p-circle"><span class="material-symbols-outlined icon-sm">settings</span></span>
+                <span class="p-circle"><span class="material-symbols-outlined icon-sm">skip_next</span></span>
+            </div>
+            <div class="p-pomo-track">
+                <div class="p-pomo-fill"></div>
+            </div>
         </div>
 
         <p class="hint" id="hint-text">Tip: Hacé <strong>doble clic</strong> sobre cualquier widget en tu escritorio

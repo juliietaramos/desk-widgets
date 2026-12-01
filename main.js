@@ -32,6 +32,23 @@ const defaultConfig = {
             x: 500,
             y: 100,
             locked: true
+        },
+        pomodoro: {
+            enabled: true,
+            style: 'pill',
+            bgColor1: '#e6a5a1',
+            bgColor2: '#dfa09c',
+            accentColor: '#b56561',
+            textColor: '#ffffff',
+            fontFamily: "'Segoe UI', sans-serif",
+            scale: 1,
+            x: 860,
+            y: 100,
+            locked: true,
+            focusMinutes: 25,
+            shortBreakMinutes: 5,
+            longBreakMinutes: 15,
+            cyclesBeforeLong: 4
         }
     }
 };
@@ -46,6 +63,11 @@ const widgetSpecs = {
         file: path.join(__dirname, 'widgets', 'clock', 'clock.html'),
         baseWidth: 326,
         baseHeight: 166
+    },
+    pomodoro: {
+        file: path.join(__dirname, 'widgets', 'pomodoro', 'pomodoro.html'),
+        baseWidth: 326,
+        baseHeight: 332
     }
 };
 
@@ -59,7 +81,8 @@ function loadConfig() {
                     lang: lang || 'es',
                     widgets: {
                         calendar: { ...defaultConfig.widgets.calendar, ...legacyCalendar },
-                        clock: { ...defaultConfig.widgets.clock }
+                        clock: { ...defaultConfig.widgets.clock },
+                        pomodoro: { ...defaultConfig.widgets.pomodoro }
                     }
                 };
             }
@@ -67,7 +90,8 @@ function loadConfig() {
                 lang: parsed.lang || 'es',
                 widgets: {
                     calendar: { ...defaultConfig.widgets.calendar, ...(parsed.widgets.calendar || {}) },
-                    clock: { ...defaultConfig.widgets.clock, ...(parsed.widgets.clock || {}) }
+                    clock: { ...defaultConfig.widgets.clock, ...(parsed.widgets.clock || {}) },
+                    pomodoro: { ...defaultConfig.widgets.pomodoro, ...(parsed.widgets.pomodoro || {}) }
                 }
             };
         }
@@ -79,8 +103,8 @@ function saveConfig(newConfig) {
     fs.writeFileSync(configPath, JSON.stringify(newConfig, null, 2));
 }
 
-const widgetWindows = { calendar: null, clock: null };
-const widgetCssKeys = { calendar: null, clock: null };
+const widgetWindows = { calendar: null, clock: null, pomodoro: null };
+const widgetCssKeys = { calendar: null, clock: null, pomodoro: null };
 let editorWin = null;
 let editorCssKey = null;
 let tray = null;
@@ -185,7 +209,11 @@ function syncWidgetWindow(type, fullCfg) {
     }
 }
 
+let pendingEditorTab = 'calendar';
+
 function createEditorWindow(initialTab = 'calendar') {
+    pendingEditorTab = initialTab;
+
     if (editorWin && !editorWin.isDestroyed()) {
         editorWin.focus();
         editorWin.webContents.send('select-tab', initialTab);
@@ -206,12 +234,6 @@ function createEditorWindow(initialTab = 'calendar') {
     });
 
     editorWin.loadFile('editor.html');
-
-    editorWin.webContents.on('did-finish-load', () => {
-        const fullCfg = loadConfig();
-        editorWin.webContents.send('load-editor-config', { fullCfg, activeTab: initialTab });
-        injectThemeCSS(editorWin, fullCfg.widgets[initialTab], 'editor');
-    });
 
     editorWin.on('closed', () => {
         editorWin = null;
@@ -266,14 +288,25 @@ ipcMain.on('save-widget-config', (event, { type, lang, widgetCfg }) => {
 
     syncWidgetWindow('calendar', current);
     syncWidgetWindow('clock', current);
+    syncWidgetWindow('pomodoro', current);
 });
 
 app.whenReady().then(() => {
     createWidgetWindow('calendar');
     createWidgetWindow('clock');
+    createWidgetWindow('pomodoro');
     createTray();
 });
 
 app.on('window-all-closed', (e) => {
     e.preventDefault();
+});
+
+ipcMain.on('editor-ready', (event, requestedTab) => {
+    const fullCfg = loadConfig();
+    const tab = requestedTab || pendingEditorTab || 'calendar';
+    event.sender.send('load-editor-config', { fullCfg, activeTab: tab });
+    if (editorWin && !editorWin.isDestroyed()) {
+        injectThemeCSS(editorWin, fullCfg.widgets[tab], 'editor');
+    }
 });

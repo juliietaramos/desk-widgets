@@ -1,0 +1,160 @@
+:root {
+    --bg-color-1: #fce4ec;
+    --bg-color-2: #e1f5fe;
+    --accent-color: #ad1457;
+    --text-color: #2c2c2c;
+    --font-family: 'Segoe UI', sans-serif;
+    --widget-scale: 1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background: transparent;
+    overflow: hidden;
+    padding: 8px;
+    transform-origin: top left;
+    transform: scale(var(--widget-scale));
+}
+
+.pomodoro-card {
+    width: 310px;
+    height: 315px;
+    background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    border-radius: 28px;
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.pomodoro-card.unlocked {
+    -webkit-app-region: drag;
+    outline: 2px dashed rgba(0, 0, 0, 0.35);
+}
+
+.mode-pills,
+.btn-main,
+.bottom-controls {
+    -webkit-app-region: no-drag;
+}
+
+.mode-pills {
+    width: 100%;
+    display: flex;
+    background: rgba(255, 255, 255, 0.28);
+    padding: 4px;
+    border-radius: 999px;
+    gap: 2px;
+}
+
+.mode-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    opacity: 0.78;
+    transition: all 0.2s;
+    line-height: 1.15;
+}
+
+.mode-btn.active {
+    background: #ffffff;
+    color: var(--accent-color);
+    opacity: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.timer-display {
+    font-size: 62px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-top: 4px;
+}
+
+.cycle-indicator {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.65;
+    margin-top: -6px;
+}
+
+.btn-main {
+    background: #ffffff;
+    color: var(--accent-color);
+    border: none;
+    border-radius: 999px;
+    padding: 12px 42px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-main:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.bottom-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.circle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.25);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.circle-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.material-symbols-outlined {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.progress-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 999px;
+    transition: width 0.4s linear;
+}

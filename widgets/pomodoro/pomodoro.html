@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pomodoro Widget</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
+    <link rel="stylesheet" href="pomodoro.css">
+</head>
+
+<body>
+    <div class="pomodoro-card" data-style="pill">
+        <div class="mode-pills">
+            <button type="button" class="mode-btn active" data-mode="focus" id="btn-mode-focus">Pomodoro</button>
+            <button type="button" class="mode-btn" data-mode="short" id="btn-mode-short">Break corto</button>
+            <button type="button" class="mode-btn" data-mode="long" id="btn-mode-long">Break largo</button>
+        </div>
+
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="cycle-indicator" id="cycle-indicator">Ronda 1 / 4</div>
+
+        <button type="button" class="btn-main" id="startPauseBtn">START</button>
+
+        <div class="bottom-controls">
+            <button type="button" class="circle-btn" id="resetBtn" title="Reiniciar">
+                <span class="material-symbols-outlined">refresh</span>
+            </button>
+            <button type="button" class="circle-btn" id="settingsBtn" title="Configurar">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <button type="button" class="circle-btn" id="skipBtn" title="Siguiente fase">
+                <span class="material-symbols-outlined">skip_next</span>
+            </button>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+    <script src="pomodoro.js"></script>
+</body>
+
+</html>

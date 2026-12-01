@@ -2,65 +2,86 @@ const { ipcRenderer } = require('electron');
 const translations = require('./i18n');
 
 const styleInputs = ['bgColor1', 'bgColor2', 'accentColor', 'textColor', 'fontFamily', 'scale'];
+const pomoInputs = ['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'cyclesBeforeLong'];
+
 let fullConfig = null;
 let activeTab = 'calendar';
 let currentLang = 'es';
 
+const $ = (id) => document.getElementById(id);
+
+function setText(id, value) {
+    const el = $(id);
+    if (el && value !== undefined) el.textContent = value;
+}
+
 function populateStyleOptions() {
     const t = translations[currentLang] || translations.es;
-    const select = document.getElementById('widgetStyle');
+    const select = $('widgetStyle');
+    if (!select) return;
 
-    if (activeTab === 'calendar') {
-        select.innerHTML = `<option value="classic">${t.styleClassic}</option>`;
-    } else {
-        select.innerHTML = `<option value="minimal">${t.styleMinimal}</option>`;
+    switch (activeTab) {
+        case 'calendar':
+            select.innerHTML = `<option value="classic">${t.styleClassic || 'Clásico'}</option>`;
+            break;
+        case 'clock':
+            select.innerHTML = `<option value="minimal">${t.styleMinimal || 'Minimalista'}</option>`;
+            break;
+        case 'pomodoro':
+        default:
+            select.innerHTML = `<option value="pill">${t.stylePill || 'Tarjeta redondeada'}</option>`;
+            break;
     }
 }
 
-function applyLanguage() {
+function updatePomoPreviewText() {
     const t = translations[currentLang] || translations.es;
-
-    document.getElementById('lang-label').textContent = currentLang === 'es' ? 'ES' : 'EN';
-    document.getElementById('editor-title').textContent = t.editorTitle;
-    document.getElementById('tab-calendar').textContent = t.tabCalendar;
-    document.getElementById('tab-clock').textContent = t.tabClock;
-    document.getElementById('lbl-enable').textContent = t.enableWidget;
-    document.getElementById('lbl-style').textContent = t.styleLabel;
-    document.getElementById('lbl-bg1').textContent = t.bgColor1;
-    document.getElementById('lbl-bg2').textContent = t.bgColor2;
-    document.getElementById('lbl-accent').textContent = t.accentColor;
-    document.getElementById('lbl-text').textContent = t.textColor;
-    document.getElementById('lbl-font').textContent = t.fontFamily;
-    document.getElementById('opt-modern').textContent = t.fontModern;
-    document.getElementById('opt-editorial').textContent = t.fontEditorial;
-    document.getElementById('opt-mono').textContent = t.fontMono;
-    document.getElementById('opt-rounded').textContent = t.fontRounded;
-    document.getElementById('lbl-size').textContent = t.sizeLabel;
-    document.getElementById('save-text').textContent = t.saveBtn;
-
-    document.getElementById('p-month').textContent = t.months[11];
-    document.getElementById('p-weekday').textContent = t.weekdays[2];
-    document.getElementById('p-title').textContent = t.previewTitle;
-    document.getElementById('p-desc').textContent = t.previewDesc;
-    document.getElementById('p-clock-date').textContent = `${t.shortWeekdays[0]} 22`;
-    document.getElementById('hint-text').innerHTML = t.hintHtml;
-
-    populateStyleOptions();
-    if (fullConfig) {
-        document.getElementById('widgetStyle').value = fullConfig.widgets[activeTab].style;
-    }
-    updateLockButton();
+    const mins = String(parseInt($('focusMinutes')?.value, 10) || 25).padStart(2, '0');
+    const cycles = parseInt($('cyclesBeforeLong')?.value, 10) || 4;
+    setText('p-pomo-time', `${mins}:00`);
+    setText('p-pomo-round', `${t.pomoRound || 'Ronda'} 1 / ${cycles}`);
 }
 
 function updateLockButton() {
-    if (!fullConfig) return;
+    if (!fullConfig || !fullConfig.widgets?.[activeTab]) return;
     const t = translations[currentLang] || translations.es;
     const isLocked = fullConfig.widgets[activeTab].locked;
-    const btn = document.getElementById('lockToggleBtn');
+    const btn = $('lockToggleBtn');
 
-    document.getElementById('lock-icon').textContent = isLocked ? 'lock_open' : 'lock';
-    document.getElementById('lock-text').textContent = isLocked ? t.unlockBtn : t.lockBtn;
-    btn.classList.toggle('unlocked-mode', !isLocked);
+    setText('lock-icon', isLocked ? 'lock_open' : 'lock');
+    setText('lock-text', isLocked ? t.unlockBtn : t.lockBtn);
+    btn?.classList.toggle('unlocked-mode', !isLocked);
+}
+
+function getCurrentFormValues() {
+    const base = {
+        enabled: $('enabledToggle')?.checked ?? true,
+        style: $('widgetStyle')?.value || 'classic',
+        bgColor1: $('bgColor1')?.value || '#fce4ec',
+        bgColor2: $('bgColor2')?.value || '#e1f5fe',
+        accentColor: $('accentColor')?.value || '#ad1457',
+        textColor: $('textColor')?.value || '#2c2c2c',
+        fontFamily: $('fontFamily')?.value || "'Segoe UI', sans-serif",
+        scale: parseFloat($('scale')?.value) || 1
+    };
+
+    if (activeTab === 'pomodoro') {
+        base.focusMinutes = Math.max(1, parseInt($('focusMinutes')?.value, 10) || 25);
+        base.shortBreakMinutes = Math.max(1, parseInt($('shortBreakMinutes')?.value, 10) || 5);
+        base.longBreakMinutes = Math.max(1, parseInt($('longBreakMinutes')?.value, 10) || 15);
+        base.cyclesBeforeLong = Math.max(1, parseInt($('cyclesBeforeLong')?.value, 10) || 4);
+    }
+
+    return base;
+}
+
+function notifyPreviewChange() {
+    const values = getCurrentFormValues();
+    setText('scale-val', Math.round(values.scale * 100) + '%');
+    if (fullConfig && fullConfig.widgets?.[activeTab]) {
+        fullConfig.widgets[activeTab] = { ...fullConfig.widgets[activeTab], ...values };
+    }
+    ipcRenderer.send('preview-theme', values);
 }
 
 function switchTab(tabName) {
@@ -70,78 +91,127 @@ function switchTab(tabName) {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
     });
 
-    document.getElementById('preview-calendar').classList.toggle('hidden', tabName !== 'calendar');
-    document.getElementById('preview-clock').classList.toggle('hidden', tabName !== 'clock');
+    $('preview-calendar')?.classList.toggle('hidden', tabName !== 'calendar');
+    $('preview-clock')?.classList.toggle('hidden', tabName !== 'clock');
+    $('preview-pomodoro')?.classList.toggle('hidden', tabName !== 'pomodoro');
+    $('pomodoro-settings')?.classList.toggle('hidden', tabName !== 'pomodoro');
 
-    if (!fullConfig) return;
+    populateStyleOptions();
+
+    if (!fullConfig || !fullConfig.widgets?.[tabName]) return;
+
     const wCfg = fullConfig.widgets[tabName];
 
-    document.getElementById('enabledToggle').checked = wCfg.enabled;
-    populateStyleOptions();
-    document.getElementById('widgetStyle').value = wCfg.style;
+    if (tabName === 'pomodoro') {
+        pomoInputs.forEach(id => {
+            if ($(id) && wCfg[id] !== undefined) $(id).value = wCfg[id];
+        });
+        updatePomoPreviewText();
+    }
+
+    if ($('enabledToggle')) $('enabledToggle').checked = wCfg.enabled;
+    if ($('widgetStyle') && wCfg.style) $('widgetStyle').value = wCfg.style;
 
     styleInputs.forEach(id => {
-        if (wCfg[id] !== undefined) document.getElementById(id).value = wCfg[id];
+        if ($(id) && wCfg[id] !== undefined) $(id).value = wCfg[id];
     });
 
     updateLockButton();
     notifyPreviewChange();
 }
 
-function getCurrentFormValues() {
-    return {
-        enabled: document.getElementById('enabledToggle').checked,
-        style: document.getElementById('widgetStyle').value,
-        bgColor1: document.getElementById('bgColor1').value,
-        bgColor2: document.getElementById('bgColor2').value,
-        accentColor: document.getElementById('accentColor').value,
-        textColor: document.getElementById('textColor').value,
-        fontFamily: document.getElementById('fontFamily').value,
-        scale: parseFloat(document.getElementById('scale').value)
-    };
-}
+function applyLanguage() {
+    const t = translations[currentLang] || translations.es;
 
-function notifyPreviewChange() {
-    const values = getCurrentFormValues();
-    document.getElementById('scale-val').textContent = Math.round(values.scale * 100) + '%';
-    if (fullConfig) {
-        fullConfig.widgets[activeTab] = { ...fullConfig.widgets[activeTab], ...values };
+    setText('lang-label', currentLang === 'es' ? 'ES' : 'EN');
+    setText('editor-title', t.editorTitle);
+    setText('tab-calendar', t.tabCalendar);
+    setText('tab-clock', t.tabClock);
+    setText('tab-pomodoro', t.tabPomodoro);
+    setText('lbl-enable', t.enableWidget);
+    setText('lbl-style', t.styleLabel);
+    setText('lbl-bg1', t.bgColor1);
+    setText('lbl-bg2', t.bgColor2);
+    setText('lbl-accent', t.accentColor);
+    setText('lbl-text', t.textColor);
+    setText('lbl-font', t.fontFamily);
+    setText('opt-modern', t.fontModern);
+    setText('opt-editorial', t.fontEditorial);
+    setText('opt-mono', t.fontMono);
+    setText('opt-rounded', t.fontRounded);
+    setText('lbl-size', t.sizeLabel);
+    setText('save-text', t.saveBtn);
+    setText('lbl-focus-min', t.lblFocusMin);
+    setText('lbl-short-min', t.lblShortMin);
+    setText('lbl-long-min', t.lblLongMin);
+    setText('lbl-cycles', t.lblCycles);
+    setText('p-pomo-focus', t.pomoFocus);
+    setText('p-pomo-short', t.pomoShort);
+    setText('p-pomo-long', t.pomoLong);
+    setText('p-pomo-start', t.pomoStart);
+
+    if (t.months) setText('p-month', t.months[11]);
+    if (t.weekdays) setText('p-weekday', t.weekdays[2]);
+    setText('p-title', t.previewTitle);
+    setText('p-desc', t.previewDesc);
+    if (t.shortWeekdays) setText('p-clock-date', `${t.shortWeekdays[0]} 22`);
+    if ($('hint-text') && t.hintHtml) $('hint-text').innerHTML = t.hintHtml;
+
+    populateStyleOptions();
+    if (fullConfig && fullConfig.widgets?.[activeTab] && $('widgetStyle')) {
+        $('widgetStyle').value = fullConfig.widgets[activeTab].style;
     }
-    ipcRenderer.send('preview-theme', values);
+    updateLockButton();
+    updatePomoPreviewText();
 }
 
+// Registro de eventos
 document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-document.getElementById('langBtn').addEventListener('click', () => {
+$('langBtn')?.addEventListener('click', () => {
     currentLang = currentLang === 'es' ? 'en' : 'es';
     applyLanguage();
 });
 
-document.getElementById('enabledToggle').addEventListener('change', (e) => {
+$('enabledToggle')?.addEventListener('change', (e) => {
     const enabled = e.target.checked;
-    if (fullConfig) fullConfig.widgets[activeTab].enabled = enabled;
+    if (fullConfig?.widgets?.[activeTab]) fullConfig.widgets[activeTab].enabled = enabled;
     ipcRenderer.send('toggle-widget-enabled', { type: activeTab, enabled });
 });
 
 styleInputs.forEach(id => {
-    const el = document.getElementById(id);
+    const el = $(id);
+    if (!el) return;
     el.addEventListener('input', notifyPreviewChange);
     el.addEventListener('change', notifyPreviewChange);
 });
 
-document.getElementById('lockToggleBtn').addEventListener('click', () => {
-    if (!fullConfig) return;
+pomoInputs.forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+        updatePomoPreviewText();
+        notifyPreviewChange();
+    });
+    el.addEventListener('change', () => {
+        updatePomoPreviewText();
+        notifyPreviewChange();
+    });
+});
+
+$('lockToggleBtn')?.addEventListener('click', () => {
+    if (!fullConfig?.widgets?.[activeTab]) return;
     const nextLocked = !fullConfig.widgets[activeTab].locked;
     fullConfig.widgets[activeTab].locked = nextLocked;
     updateLockButton();
     ipcRenderer.send('toggle-lock', { type: activeTab, locked: nextLocked });
 });
 
-document.getElementById('saveBtn').addEventListener('click', () => {
+$('saveBtn')?.addEventListener('click', () => {
     const values = getCurrentFormValues();
-    if (fullConfig) {
+    if (fullConfig?.widgets?.[activeTab]) {
         fullConfig.lang = currentLang;
         fullConfig.widgets[activeTab] = { ...fullConfig.widgets[activeTab], ...values, locked: true };
         updateLockButton();
@@ -163,3 +233,5 @@ ipcRenderer.on('load-editor-config', (event, { fullCfg, activeTab: initialTab })
 ipcRenderer.on('select-tab', (event, tabName) => {
     switchTab(tabName);
 });
+
+ipcRenderer.send('editor-ready');
