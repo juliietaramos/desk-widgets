@@ -1,5 +1,5 @@
 const { ipcRenderer } = require('electron');
-const translations = require('./i18n');
+const translations = require('../../i18n');
 
 let currentLang = 'es';
 
@@ -37,14 +37,15 @@ function renderCalendar() {
     }
 }
 
-ipcRenderer.on('apply-config', (event, cfg) => {
-    currentLang = cfg.lang || 'es';
+ipcRenderer.on('apply-config', (event, data) => {
+    currentLang = data.lang || 'es';
+    const cfg = data.config;
     document.querySelector('.widget-card').classList.toggle('unlocked', !cfg.locked);
     renderCalendar();
 });
 
 document.querySelector('.widget-card').addEventListener('dblclick', () => {
-    ipcRenderer.send('open-editor');
+    ipcRenderer.send('open-editor', 'calendar');
 });
 
 renderCalendar();

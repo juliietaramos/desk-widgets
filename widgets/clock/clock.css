@@ -1,0 +1,62 @@
+:root {
+    --bg-color-1: #fce4ec;
+    --bg-color-2: #e1f5fe;
+    --accent-color: #ad1457;
+    --text-color: #2c2c2c;
+    --font-family: 'Segoe UI', sans-serif;
+    --widget-scale: 1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background: transparent;
+    overflow: hidden;
+    padding: 8px;
+    transform-origin: top left;
+    transform: scale(var(--widget-scale));
+}
+
+.clock-card {
+    width: 310px;
+    height: 150px;
+    background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.2s;
+}
+
+.clock-card.unlocked {
+    -webkit-app-region: drag;
+    outline: 2px dashed rgba(0, 0, 0, 0.35);
+}
+
+.clock-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--accent-color);
+    margin-bottom: 4px;
+}
+
+.clock-time {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+}

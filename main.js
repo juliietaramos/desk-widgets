@@ -6,42 +6,129 @@ const configPath = path.join(app.getPath('userData'), 'widget-config.json');
 
 const defaultConfig = {
     lang: 'es',
-    bgColor1: '#fce4ec',
-    bgColor2: '#e1f5fe',
-    accentColor: '#ad1457',
-    textColor: '#2c2c2c',
-    fontFamily: "'Segoe UI', sans-serif",
-    scale: 1,
-    x: 100,
-    y: 100,
-    locked: true
+    widgets: {
+        calendar: {
+            enabled: true,
+            style: 'classic',
+            bgColor1: '#fce4ec',
+            bgColor2: '#e1f5fe',
+            accentColor: '#ad1457',
+            textColor: '#2c2c2c',
+            fontFamily: "'Segoe UI', sans-serif",
+            scale: 1,
+            x: 100,
+            y: 100,
+            locked: true
+        },
+        clock: {
+            enabled: true,
+            style: 'minimal',
+            bgColor1: '#fce4ec',
+            bgColor2: '#e1f5fe',
+            accentColor: '#ad1457',
+            textColor: '#2c2c2c',
+            fontFamily: "'Segoe UI', sans-serif",
+            scale: 1,
+            x: 500,
+            y: 100,
+            locked: true
+        }
+    }
+};
+
+const widgetSpecs = {
+    calendar: {
+        file: path.join(__dirname, 'widgets', 'calendar', 'calendar.html'),
+        baseWidth: 380,
+        baseHeight: 195
+    },
+    clock: {
+        file: path.join(__dirname, 'widgets', 'clock', 'clock.html'),
+        baseWidth: 326,
+        baseHeight: 166
+    }
 };
 
 function loadConfig() {
     try {
         if (fs.existsSync(configPath)) {
-            return { ...defaultConfig, ...JSON.parse(fs.readFileSync(configPath, 'utf8')) };
+            const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+            if (!parsed.widgets) {
+                const { lang, ...legacyCalendar } = parsed;
+                return {
+                    lang: lang || 'es',
+                    widgets: {
+                        calendar: { ...defaultConfig.widgets.calendar, ...legacyCalendar },
+                        clock: { ...defaultConfig.widgets.clock }
+                    }
+                };
+            }
+            return {
+                lang: parsed.lang || 'es',
+                widgets: {
+                    calendar: { ...defaultConfig.widgets.calendar, ...(parsed.widgets.calendar || {}) },
+                    clock: { ...defaultConfig.widgets.clock, ...(parsed.widgets.clock || {}) }
+                }
+            };
         }
     } catch (e) { }
-    return defaultConfig;
+    return JSON.parse(JSON.stringify(defaultConfig));
 }
 
 function saveConfig(newConfig) {
     fs.writeFileSync(configPath, JSON.stringify(newConfig, null, 2));
 }
 
-let widgetWin = null;
+const widgetWindows = { calendar: null, clock: null };
+const widgetCssKeys = { calendar: null, clock: null };
 let editorWin = null;
+let editorCssKey = null;
 let tray = null;
 
-function createWidgetWindow() {
-    const cfg = loadConfig();
-    const width = Math.round(380 * cfg.scale);
-    const height = Math.round(195 * cfg.scale);
+async function injectThemeCSS(win, cfg, targetKey) {
+    if (!win || win.isDestroyed()) return;
+    const isEditor = targetKey === 'editor';
 
-    widgetWin = new BrowserWindow({
-        width,
-        height,
+    const css = isEditor
+        ? `:root {
+        --preview-bg-1: ${cfg.bgColor1} !important;
+        --preview-bg-2: ${cfg.bgColor2} !important;
+        --preview-accent: ${cfg.accentColor} !important;
+        --preview-text: ${cfg.textColor} !important;
+        --preview-font: ${cfg.fontFamily} !important;
+        --preview-scale: ${(cfg.scale || 1) * 0.85} !important;
+      }`
+        : `:root {
+        --bg-color-1: ${cfg.bgColor1} !important;
+        --bg-color-2: ${cfg.bgColor2} !important;
+        --accent-color: ${cfg.accentColor} !important;
+        --text-color: ${cfg.textColor} !important;
+        --font-family: ${cfg.fontFamily} !important;
+        --widget-scale: ${cfg.scale || 1} !important;
+      }`;
+
+    const prevKey = isEditor ? editorCssKey : widgetCssKeys[targetKey];
+    const newKey = await win.webContents.insertCSS(css, { cssOrigin: 'user' });
+
+    if (isEditor) editorCssKey = newKey;
+    else widgetCssKeys[targetKey] = newKey;
+
+    if (prevKey) {
+        win.webContents.removeInsertedCSS(prevKey).catch(() => { });
+    }
+}
+
+function createWidgetWindow(type) {
+    if (widgetWindows[type] && !widgetWindows[type].isDestroyed()) return;
+
+    const fullCfg = loadConfig();
+    const cfg = fullCfg.widgets[type];
+    const spec = widgetSpecs[type];
+    if (!cfg || !cfg.enabled || !spec) return;
+
+    const win = new BrowserWindow({
+        width: Math.round(spec.baseWidth * cfg.scale),
+        height: Math.round(spec.baseHeight * cfg.scale),
         x: cfg.x,
         y: cfg.y,
         frame: false,
@@ -55,32 +142,61 @@ function createWidgetWindow() {
         }
     });
 
-    widgetWin.loadFile('index.html');
+    widgetWindows[type] = win;
+    win.loadFile(spec.file);
 
-    widgetWin.webContents.on('did-finish-load', () => {
-        widgetWin.webContents.send('apply-config', cfg);
-        injectThemeCSS(widgetWin, cfg, false);
+    win.webContents.on('did-finish-load', () => {
+        const latest = loadConfig();
+        win.webContents.send('apply-config', { lang: latest.lang, config: latest.widgets[type] });
+        injectThemeCSS(win, latest.widgets[type], type);
     });
 
-    widgetWin.on('moved', () => {
-        if (!widgetWin) return;
-        const [x, y] = widgetWin.getPosition();
+    win.on('moved', () => {
+        if (!win || win.isDestroyed()) return;
+        const [x, y] = win.getPosition();
         const current = loadConfig();
-        saveConfig({ ...current, x, y });
+        current.widgets[type].x = x;
+        current.widgets[type].y = y;
+        saveConfig(current);
+    });
+
+    win.on('closed', () => {
+        widgetWindows[type] = null;
+        widgetCssKeys[type] = null;
     });
 }
 
-function createEditorWindow() {
-    if (editorWin) {
+function syncWidgetWindow(type, fullCfg) {
+    const cfg = fullCfg.widgets[type];
+    const spec = widgetSpecs[type];
+    const win = widgetWindows[type];
+
+    if (!cfg.enabled) {
+        if (win && !win.isDestroyed()) win.close();
+        return;
+    }
+
+    if (!win || win.isDestroyed()) {
+        createWidgetWindow(type);
+    } else {
+        win.setSize(Math.round(spec.baseWidth * cfg.scale), Math.round(spec.baseHeight * cfg.scale));
+        win.webContents.send('apply-config', { lang: fullCfg.lang, config: cfg });
+        injectThemeCSS(win, cfg, type);
+    }
+}
+
+function createEditorWindow(initialTab = 'calendar') {
+    if (editorWin && !editorWin.isDestroyed()) {
         editorWin.focus();
+        editorWin.webContents.send('select-tab', initialTab);
         return;
     }
 
     editorWin = new BrowserWindow({
         icon: path.join(__dirname, 'assets', 'icon.png'),
-        width: 720,
-        height: 510,
-        title: 'Personalizar Widget',
+        width: 750,
+        height: 630,
+        title: 'Personalizar Widgets',
         autoHideMenuBar: true,
         resizable: false,
         webPreferences: {
@@ -92,13 +208,14 @@ function createEditorWindow() {
     editorWin.loadFile('editor.html');
 
     editorWin.webContents.on('did-finish-load', () => {
-        editorWin.webContents.send('load-editor-config', loadConfig());
-        injectThemeCSS(editorWin, loadConfig(), true);
+        const fullCfg = loadConfig();
+        editorWin.webContents.send('load-editor-config', { fullCfg, activeTab: initialTab });
+        injectThemeCSS(editorWin, fullCfg.widgets[initialTab], 'editor');
     });
 
     editorWin.on('closed', () => {
         editorWin = null;
-        editorCssKey = null; // Evita errores al volver a abrir el editor
+        editorCssKey = null;
     });
 }
 
@@ -108,91 +225,55 @@ function createTray() {
 
     tray = new Tray(icon);
     const contextMenu = Menu.buildFromTemplate([
-        { label: 'Personalizar estilo...', click: () => createEditorWindow() },
+        { label: 'Configurar Widgets...', click: () => createEditorWindow('calendar') },
         { type: 'separator' },
-        { label: 'Cerrar Widget', click: () => app.quit() }
+        { label: 'Cerrar Desk Widgets', click: () => app.quit() }
     ]);
     tray.setToolTip('Desk Widgets');
     tray.setContextMenu(contextMenu);
-    tray.on('click', () => createEditorWindow());
+    tray.on('click', () => createEditorWindow('calendar'));
 }
 
-ipcMain.on('open-editor', () => createEditorWindow());
+ipcMain.on('open-editor', (event, widgetType) => createEditorWindow(widgetType || 'calendar'));
 
-// 1. Faltaba este listener para la vista previa en vivo del editor
 ipcMain.on('preview-theme', (event, cfg) => {
-    injectThemeCSS(editorWin, cfg, true);
+    injectThemeCSS(editorWin, cfg, 'editor');
 });
 
-ipcMain.on('toggle-lock', (event, shouldLock) => {
+ipcMain.on('toggle-widget-enabled', (event, { type, enabled }) => {
     const current = loadConfig();
-    const updated = { ...current, locked: shouldLock };
-    saveConfig(updated);
+    current.widgets[type].enabled = enabled;
+    saveConfig(current);
+    syncWidgetWindow(type, current);
+});
 
-    if (widgetWin) {
-        widgetWin.webContents.send('apply-config', updated);
-    }
-    if (editorWin) {
-        editorWin.webContents.send('lock-state-changed', shouldLock);
+ipcMain.on('toggle-lock', (event, { type, locked }) => {
+    const current = loadConfig();
+    current.widgets[type].locked = locked;
+    saveConfig(current);
+
+    const win = widgetWindows[type];
+    if (win && !win.isDestroyed()) {
+        win.webContents.send('apply-config', { lang: current.lang, config: current.widgets[type] });
     }
 });
 
-ipcMain.on('save-and-anchor', (event, newConfig) => {
+ipcMain.on('save-widget-config', (event, { type, lang, widgetCfg }) => {
     const current = loadConfig();
-    const merged = { ...current, ...newConfig, locked: true };
-    saveConfig(merged);
+    current.lang = lang;
+    current.widgets[type] = { ...current.widgets[type], ...widgetCfg, locked: true };
+    saveConfig(current);
 
-    if (widgetWin) {
-        const width = Math.round(380 * merged.scale);
-        const height = Math.round(195 * merged.scale);
-        widgetWin.setSize(width, height);
-        widgetWin.webContents.send('apply-config', merged);
-        injectThemeCSS(widgetWin, merged, false); // 2. Faltaba inyectar el CSS nuevo al guardar
-    }
-
-    if (editorWin) editorWin.close();
+    syncWidgetWindow('calendar', current);
+    syncWidgetWindow('clock', current);
 });
 
 app.whenReady().then(() => {
-    createWidgetWindow();
+    createWidgetWindow('calendar');
+    createWidgetWindow('clock');
     createTray();
 });
 
 app.on('window-all-closed', (e) => {
     e.preventDefault();
 });
-
-let widgetCssKey = null;
-let editorCssKey = null;
-
-async function injectThemeCSS(win, cfg, isEditor = false) {
-    if (!win || win.isDestroyed()) return;
-
-    const css = isEditor
-        ? `:root {
-            --preview-bg-1: ${cfg.bgColor1} !important;
-            --preview-bg-2: ${cfg.bgColor2} !important;
-            --preview-accent: ${cfg.accentColor} !important;
-            --preview-text: ${cfg.textColor} !important;
-            --preview-font: ${cfg.fontFamily} !important;
-            --preview-scale: ${(cfg.scale || 1) * 0.85} !important;
-        }`
-        : `:root {
-            --bg-color-1: ${cfg.bgColor1} !important;
-            --bg-color-2: ${cfg.bgColor2} !important;
-            --accent-color: ${cfg.accentColor} !important;
-            --text-color: ${cfg.textColor} !important;
-            --font-family: ${cfg.fontFamily} !important;
-            --widget-scale: ${cfg.scale || 1} !important;
-        }`;
-
-    const prevKey = isEditor ? editorCssKey : widgetCssKey;
-    const newKey = await win.webContents.insertCSS(css, { cssOrigin: 'user' });
-
-    if (isEditor) editorCssKey = newKey;
-    else widgetCssKey = newKey;
-
-    if (prevKey) {
-        win.webContents.removeInsertedCSS(prevKey).catch(() => { });
-    }
-}
