@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar Widget</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="widget-card">
+        <div class="left-panel">
+            <span id="month-name" class="month">DIC</span>
+            <span id="day-number" class="big-day">01</span>
+            <span id="weekday-name" class="weekday">MARTES</span>
+        </div>
+        <div class="right-panel">
+            <div class="weekdays-header">
+                <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+            </div>
+            <div id="calendar-grid" class="days-grid"></div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
