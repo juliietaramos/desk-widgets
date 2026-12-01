@@ -4,54 +4,69 @@
 <head>
     <meta charset="UTF-8">
     <title>Editor de Widget</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
     <link rel="stylesheet" href="editor.css">
 </head>
 
 <body>
     <div class="controls">
-        <h2>Diseñá tu Widget</h2>
+        <div class="header-row">
+            <h2 id="editor-title">Diseñá tu Widget</h2>
+            <button type="button" id="langBtn" class="btn-lang">
+                <span class="material-symbols-outlined icon-sm">language</span>
+                <span id="lang-label">ES</span>
+            </button>
+        </div>
 
-        <label>Color de fondo 1 <input type="color" id="bgColor1" value="#fce4ec"></label>
-        <label>Color de fondo 2 <input type="color" id="bgColor2" value="#e1f5fe"></label>
-        <label>Color de acento (Mes / Hoy) <input type="color" id="accentColor" value="#ad1457"></label>
-        <label>Color del texto <input type="color" id="textColor" value="#2c2c2c"></label>
+        <label><span id="lbl-bg1">Color de fondo 1</span> <input type="color" id="bgColor1" value="#fce4ec"></label>
+        <label><span id="lbl-bg2">Color de fondo 2</span> <input type="color" id="bgColor2" value="#e1f5fe"></label>
+        <label><span id="lbl-accent">Color de acento (Mes / Hoy)</span> <input type="color" id="accentColor"
+                value="#ad1457"></label>
+        <label><span id="lbl-text">Color del texto</span> <input type="color" id="textColor" value="#2c2c2c"></label>
 
         <div>
-            <label for="fontFamily">Tipografía</label>
+            <label for="fontFamily" id="lbl-font">Tipografía</label>
             <select id="fontFamily">
-                <option value="'Segoe UI', sans-serif">Moderna (Segoe UI)</option>
-                <option value="Georgia, serif">Editorial (Georgia)</option>
-                <option value="'Courier New', monospace">Máquina de escribir (Monospace)</option>
-                <option value="'Trebuchet MS', sans-serif">Redondeada (Trebuchet)</option>
+                <option value="'Segoe UI', sans-serif" id="opt-modern">Moderna (Segoe UI)</option>
+                <option value="Georgia, serif" id="opt-editorial">Editorial (Georgia)</option>
+                <option value="'Courier New', monospace" id="opt-mono">Máquina de escribir (Monospace)</option>
+                <option value="'Trebuchet MS', sans-serif" id="opt-rounded">Redondeada (Trebuchet)</option>
             </select>
         </div>
 
         <div>
-            <label for="scale">Tamaño (<span id="scale-val">100%</span>)</label>
+            <label for="scale"><span><span id="lbl-size">Tamaño</span> (<span id="scale-val">100%</span>)</span></label>
             <input type="range" id="scale" min="0.8" max="1.35" step="0.05" value="1">
         </div>
 
         <div class="actions">
-            <button class="btn-lock" id="lockToggleBtn">🔓 Desbloquear para mover</button>
-            <button class="btn-save" id="saveBtn">Okay, guardar y anclar</button>
+            <button class="btn-lock" id="lockToggleBtn">
+                <span class="material-symbols-outlined icon-md" id="lock-icon">lock_open</span>
+                <span id="lock-text">Desbloquear para mover</span>
+            </button>
+            <button class="btn-save" id="saveBtn">
+                <span class="material-symbols-outlined icon-md">check_circle</span>
+                <span id="save-text">Okay, guardar y anclar</span>
+            </button>
         </div>
     </div>
 
     <div class="preview-area">
         <div id="preview" class="preview-card">
             <div class="p-left">
-                <span class="p-month">DIC</span>
+                <span class="p-month" id="p-month">DIC</span>
                 <span class="p-day">01</span>
-                <span class="p-weekday">MARTES</span>
+                <span class="p-weekday" id="p-weekday">MARTES</span>
             </div>
             <div class="p-right">
-                <p class="p-title">Vista previa</p>
-                <p class="p-desc">Podés desbloquear el widget con el botón de la izquierda para arrastrarlo por la
-                    pantalla.</p>
+                <p class="p-title" id="p-title">Vista previa</p>
+                <p class="p-desc" id="p-desc">Podés desbloquear el widget con el botón de la izquierda para arrastrarlo
+                    por la pantalla.</p>
             </div>
         </div>
-        <p class="hint">Tip: Cuando esté bloqueado, hacé <strong>doble clic</strong> sobre el widget en tu escritorio
-            para volver a abrir este editor.</p>
+        <p class="hint" id="hint-text">Tip: Cuando esté bloqueado, hacé <strong>doble clic</strong> sobre el widget en
+            tu escritorio para volver a abrir este editor.</p>
     </div>
 
     <script src="editor.js"></script>

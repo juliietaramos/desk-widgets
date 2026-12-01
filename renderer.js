@@ -1,17 +1,21 @@
 const { ipcRenderer } = require('electron');
+const translations = require('./i18n');
+
+let currentLang = 'es';
 
 function renderCalendar() {
+    const t = translations[currentLang] || translations.es;
     const now = new Date();
     const year = now.getFullYear();
     const month = now.getMonth();
     const today = now.getDate();
 
-    const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-    const weekdays = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
-
-    document.getElementById('month-name').textContent = months[month];
+    document.getElementById('month-name').textContent = t.months[month];
     document.getElementById('day-number').textContent = String(today).padStart(2, '0');
-    document.getElementById('weekday-name').textContent = weekdays[now.getDay()];
+    document.getElementById('weekday-name').textContent = t.weekdays[now.getDay()];
+
+    const header = document.getElementById('weekdays-header');
+    header.innerHTML = t.dayInitials.map(letter => `<span>${letter}</span>`).join('');
 
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -34,17 +38,8 @@ function renderCalendar() {
 }
 
 ipcRenderer.on('apply-config', (event, cfg) => {
-    const root = document.documentElement;
-    root.style.setProperty('--bg-color-1', cfg.bgColor1);
-    root.style.setProperty('--bg-color-2', cfg.bgColor2);
-    root.style.setProperty('--accent-color', cfg.accentColor);
-    root.style.setProperty('--text-color', cfg.textColor);
-    root.style.setProperty('--font-family', cfg.fontFamily);
-    root.style.setProperty('--widget-scale', cfg.scale || 1);
-
-    const card = document.querySelector('.widget-card');
-    card.classList.toggle('unlocked', !cfg.locked);
-
+    currentLang = cfg.lang || 'es';
+    document.querySelector('.widget-card').classList.toggle('unlocked', !cfg.locked);
     renderCalendar();
 });
 

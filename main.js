@@ -5,6 +5,7 @@ const fs = require('fs');
 const configPath = path.join(app.getPath('userData'), 'widget-config.json');
 
 const defaultConfig = {
+    lang: 'es',
     bgColor1: '#fce4ec',
     bgColor2: '#e1f5fe',
     accentColor: '#ad1457',
@@ -58,6 +59,7 @@ function createWidgetWindow() {
 
     widgetWin.webContents.on('did-finish-load', () => {
         widgetWin.webContents.send('apply-config', cfg);
+        injectThemeCSS(widgetWin, cfg, false);
     });
 
     widgetWin.on('moved', () => {
@@ -75,6 +77,7 @@ function createEditorWindow() {
     }
 
     editorWin = new BrowserWindow({
+        icon: path.join(__dirname, 'assets', 'icon.png'),
         width: 720,
         height: 510,
         title: 'Personalizar Widget',
@@ -90,16 +93,18 @@ function createEditorWindow() {
 
     editorWin.webContents.on('did-finish-load', () => {
         editorWin.webContents.send('load-editor-config', loadConfig());
+        injectThemeCSS(editorWin, loadConfig(), true);
     });
 
     editorWin.on('closed', () => {
         editorWin = null;
+        editorCssKey = null; // Evita errores al volver a abrir el editor
     });
 }
 
 function createTray() {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="4" fill="#ad1457"/><rect x="3" y="5" width="10" height="8" rx="1.5" fill="#fff"/></svg>`;
-    const icon = nativeImage.createFromDataURL('data:image/svg+xml;base64,' + Buffer.from(svgIcon).toString('base64'));
+    const iconPath = path.join(__dirname, 'assets', 'icon.png');
+    const icon = nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 });
 
     tray = new Tray(icon);
     const contextMenu = Menu.buildFromTemplate([
@@ -113,6 +118,11 @@ function createTray() {
 }
 
 ipcMain.on('open-editor', () => createEditorWindow());
+
+// 1. Faltaba este listener para la vista previa en vivo del editor
+ipcMain.on('preview-theme', (event, cfg) => {
+    injectThemeCSS(editorWin, cfg, true);
+});
 
 ipcMain.on('toggle-lock', (event, shouldLock) => {
     const current = loadConfig();
@@ -137,6 +147,7 @@ ipcMain.on('save-and-anchor', (event, newConfig) => {
         const height = Math.round(195 * merged.scale);
         widgetWin.setSize(width, height);
         widgetWin.webContents.send('apply-config', merged);
+        injectThemeCSS(widgetWin, merged, false); // 2. Faltaba inyectar el CSS nuevo al guardar
     }
 
     if (editorWin) editorWin.close();
@@ -150,3 +161,38 @@ app.whenReady().then(() => {
 app.on('window-all-closed', (e) => {
     e.preventDefault();
 });
+
+let widgetCssKey = null;
+let editorCssKey = null;
+
+async function injectThemeCSS(win, cfg, isEditor = false) {
+    if (!win || win.isDestroyed()) return;
+
+    const css = isEditor
+        ? `:root {
+            --preview-bg-1: ${cfg.bgColor1} !important;
+            --preview-bg-2: ${cfg.bgColor2} !important;
+            --preview-accent: ${cfg.accentColor} !important;
+            --preview-text: ${cfg.textColor} !important;
+            --preview-font: ${cfg.fontFamily} !important;
+            --preview-scale: ${(cfg.scale || 1) * 0.85} !important;
+        }`
+        : `:root {
+            --bg-color-1: ${cfg.bgColor1} !important;
+            --bg-color-2: ${cfg.bgColor2} !important;
+            --accent-color: ${cfg.accentColor} !important;
+            --text-color: ${cfg.textColor} !important;
+            --font-family: ${cfg.fontFamily} !important;
+            --widget-scale: ${cfg.scale || 1} !important;
+        }`;
+
+    const prevKey = isEditor ? editorCssKey : widgetCssKey;
+    const newKey = await win.webContents.insertCSS(css, { cssOrigin: 'user' });
+
+    if (isEditor) editorCssKey = newKey;
+    else widgetCssKey = newKey;
+
+    if (prevKey) {
+        win.webContents.removeInsertedCSS(prevKey).catch(() => { });
+    }
+}
