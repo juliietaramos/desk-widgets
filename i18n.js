@@ -39,6 +39,10 @@ const translations = {
         lblShortMin: 'Break corto (min)',
         lblLongMin: 'Break largo (min)',
         lblCycles: 'Breaks cortos antes del largo',
+        tabMusic: 'Música',
+        styleHorizontal: 'Tarjeta horizontal',
+        musicIdleTitle: 'Nada reproduciéndose',
+        musicIdleSubtitle: 'Reproducí música o videos',
     },
     en: {
         editorTitle: 'Design your Widgets',
@@ -80,6 +84,10 @@ const translations = {
         lblShortMin: 'Short break (min)',
         lblLongMin: 'Long break (min)',
         lblCycles: 'Short breaks before long',
+        tabMusic: 'Music',
+        styleHorizontal: 'Horizontal card',
+        musicIdleTitle: 'Nothing playing',
+        musicIdleSubtitle: 'Play music or videos',
     }
 };
 

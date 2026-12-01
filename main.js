@@ -1,3 +1,4 @@
+const { execFile } = require('child_process');
 const { app, BrowserWindow, ipcMain, Tray, Menu, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -49,6 +50,19 @@ const defaultConfig = {
             shortBreakMinutes: 5,
             longBreakMinutes: 15,
             cyclesBeforeLong: 4
+        },
+        music: {
+            enabled: true,
+            style: 'horizontal',
+            bgColor1: '#fce4ec',
+            bgColor2: '#e1f5fe',
+            accentColor: '#ad1457',
+            textColor: '#2c2c2c',
+            fontFamily: "'Segoe UI', sans-serif",
+            scale: 1,
+            x: 100,
+            y: 320,
+            locked: true
         }
     }
 };
@@ -68,6 +82,11 @@ const widgetSpecs = {
         file: path.join(__dirname, 'widgets', 'pomodoro', 'pomodoro.html'),
         baseWidth: 326,
         baseHeight: 332
+    },
+    music: {
+        file: path.join(__dirname, 'widgets', 'music', 'music.html'),
+        baseWidth: 380,
+        baseHeight: 140
     }
 };
 
@@ -82,7 +101,8 @@ function loadConfig() {
                     widgets: {
                         calendar: { ...defaultConfig.widgets.calendar, ...legacyCalendar },
                         clock: { ...defaultConfig.widgets.clock },
-                        pomodoro: { ...defaultConfig.widgets.pomodoro }
+                        pomodoro: { ...defaultConfig.widgets.pomodoro },
+                        music: { ...defaultConfig.widgets.music }
                     }
                 };
             }
@@ -91,7 +111,8 @@ function loadConfig() {
                 widgets: {
                     calendar: { ...defaultConfig.widgets.calendar, ...(parsed.widgets.calendar || {}) },
                     clock: { ...defaultConfig.widgets.clock, ...(parsed.widgets.clock || {}) },
-                    pomodoro: { ...defaultConfig.widgets.pomodoro, ...(parsed.widgets.pomodoro || {}) }
+                    pomodoro: { ...defaultConfig.widgets.pomodoro, ...(parsed.widgets.pomodoro || {}) },
+                    music: { ...defaultConfig.widgets.music, ...(parsed.widgets.music || {}) }
                 }
             };
         }
@@ -103,8 +124,8 @@ function saveConfig(newConfig) {
     fs.writeFileSync(configPath, JSON.stringify(newConfig, null, 2));
 }
 
-const widgetWindows = { calendar: null, clock: null, pomodoro: null };
-const widgetCssKeys = { calendar: null, clock: null, pomodoro: null };
+const widgetWindows = { calendar: null, clock: null, pomodoro: null, music:null };
+const widgetCssKeys = { calendar: null, clock: null, pomodoro: null, music: null };
 let editorWin = null;
 let editorCssKey = null;
 let tray = null;
@@ -121,7 +142,7 @@ async function injectThemeCSS(win, cfg, targetKey) {
         --preview-text: ${cfg.textColor} !important;
         --preview-font: ${cfg.fontFamily} !important;
         --preview-scale: ${(cfg.scale || 1) * 0.85} !important;
-      }`
+    }`
         : `:root {
         --bg-color-1: ${cfg.bgColor1} !important;
         --bg-color-2: ${cfg.bgColor2} !important;
@@ -129,7 +150,7 @@ async function injectThemeCSS(win, cfg, targetKey) {
         --text-color: ${cfg.textColor} !important;
         --font-family: ${cfg.fontFamily} !important;
         --widget-scale: ${cfg.scale || 1} !important;
-      }`;
+    }`;
 
     const prevKey = isEditor ? editorCssKey : widgetCssKeys[targetKey];
     const newKey = await win.webContents.insertCSS(css, { cssOrigin: 'user' });
@@ -289,13 +310,16 @@ ipcMain.on('save-widget-config', (event, { type, lang, widgetCfg }) => {
     syncWidgetWindow('calendar', current);
     syncWidgetWindow('clock', current);
     syncWidgetWindow('pomodoro', current);
+    syncWidgetWindow('music', current);
 });
 
 app.whenReady().then(() => {
     createWidgetWindow('calendar');
     createWidgetWindow('clock');
     createWidgetWindow('pomodoro');
+    createWidgetWindow('music');
     createTray();
+    startMediaPolling();
 });
 
 app.on('window-all-closed', (e) => {
@@ -308,5 +332,48 @@ ipcMain.on('editor-ready', (event, requestedTab) => {
     event.sender.send('load-editor-config', { fullCfg, activeTab: tab });
     if (editorWin && !editorWin.isDestroyed()) {
         injectThemeCSS(editorWin, fullCfg.widgets[tab], 'editor');
+    }
+});
+
+const mediaHelperPath = path.join(__dirname, 'media-helper.ps1');
+let isPollingMedia = false;
+
+function runMediaHelper(action = 'get') {
+    return new Promise((resolve) => {
+        execFile(
+            'powershell.exe',
+            ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', mediaHelperPath, '-Action', action],
+            { windowsHide: true, maxBuffer: 1024 * 1024 * 5 },
+            (err, stdout) => {
+                if (err || !stdout) return resolve(null);
+                try {
+                    resolve(JSON.parse(stdout.trim()));
+                } catch {
+                    resolve(null);
+                }
+            }
+        );
+    });
+}
+
+function startMediaPolling() {
+    setInterval(async () => {
+        const win = widgetWindows.music;
+        if (!win || win.isDestroyed() || isPollingMedia) return;
+        isPollingMedia = true;
+        const data = await runMediaHelper('get');
+        isPollingMedia = false;
+        if (win && !win.isDestroyed()) {
+            win.webContents.send('media-update', data);
+        }
+    }, 1500);
+}
+
+ipcMain.on('media-control', async (event, action) => {
+    await runMediaHelper(action);
+    const data = await runMediaHelper('get');
+    const win = widgetWindows.music;
+    if (win && !win.isDestroyed()) {
+        win.webContents.send('media-update', data);
     }
 });

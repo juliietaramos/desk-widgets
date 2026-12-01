@@ -21,6 +21,9 @@ function populateStyleOptions() {
     if (!select) return;
 
     switch (activeTab) {
+        case 'music':
+            select.innerHTML = `<option value="horizontal">${t.styleHorizontal || 'Tarjeta horizontal'}</option>`;
+            break;
         case 'calendar':
             select.innerHTML = `<option value="classic">${t.styleClassic || 'Clásico'}</option>`;
             break;
@@ -95,6 +98,7 @@ function switchTab(tabName) {
     $('preview-clock')?.classList.toggle('hidden', tabName !== 'clock');
     $('preview-pomodoro')?.classList.toggle('hidden', tabName !== 'pomodoro');
     $('pomodoro-settings')?.classList.toggle('hidden', tabName !== 'pomodoro');
+    $('preview-music')?.classList.toggle('hidden', tabName !== 'music');
 
     populateStyleOptions();
 
@@ -149,6 +153,7 @@ function applyLanguage() {
     setText('p-pomo-short', t.pomoShort);
     setText('p-pomo-long', t.pomoLong);
     setText('p-pomo-start', t.pomoStart);
+    setText('tab-music', t.tabMusic);
 
     if (t.months) setText('p-month', t.months[11]);
     if (t.weekdays) setText('p-weekday', t.weekdays[2]);
@@ -165,7 +170,6 @@ function applyLanguage() {
     updatePomoPreviewText();
 }
 
-// Registro de eventos
 document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
