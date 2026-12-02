@@ -1,7 +1,6 @@
-.window-bar {
-    display: none;
-}
+/* === BASE / WINDOW FRAME === */
 
+.window-bar,
 .kawaii-sparkle {
     display: none;
 }
@@ -14,14 +13,6 @@
     gap: 14px;
 }
 
-.preview-music-body {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
 .widget-card[data-style="kawaii"],
 .preview-card[data-style="kawaii"] {
     padding: 0 !important;
@@ -32,15 +23,6 @@
     box-shadow: 4px 4px 0px color-mix(in srgb, var(--accent-color, var(--preview-accent)) 55%, transparent) !important;
     overflow: hidden !important;
     position: relative;
-}
-
-.widget-card[data-style="kawaii"] {
-    width: calc(380px - 6px);
-    height: calc(100% - 6px);
-}
-
-.preview-music[data-style="kawaii"] {
-    height: 158px !important;
 }
 
 .widget-card[data-style="kawaii"] .window-bar,
@@ -92,24 +74,67 @@
 
 .widget-card[data-style="kawaii"] .widget-body {
     height: calc(100% - 28px);
-    padding: 14px 18px;
+}
+
+.widget-card[data-style="kawaii"] .kawaii-sparkle,
+.preview-card[data-style="kawaii"] .kawaii-sparkle {
+    display: block;
+    position: absolute;
+    color: var(--accent-color, var(--preview-accent));
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+}
+
+.kawaii-sparkle.s1 {
+    top: 34px;
+    right: 12px;
+    font-size: 11px;
+}
+
+.kawaii-sparkle.s2 {
+    bottom: 10px;
+    right: 16px;
+    font-size: 13px;
+}
+
+
+/* === MUSIC === */
+
+.preview-music-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
     align-items: center;
+    gap: 12px;
+}
+
+.widget-card[data-style="kawaii"]:has(.cover-box) {
+    width: calc(380px - 6px);
+    height: calc(100% - 6px);
+}
+
+.preview-music[data-style="kawaii"] {
+    height: 158px !important;
+}
+
+.widget-card[data-style="kawaii"]:has(.cover-box) .widget-body {
+    padding: 10px 18px 14px 18px;
     justify-content: center;
     gap: 16px;
+}
+
+.preview-music[data-style="kawaii"] .preview-music-body {
+    height: calc(100% - 28px);
+    padding: 10px 16px 14px 16px;
+    justify-content: center;
+    gap: 14px;
 }
 
 .widget-card[data-style="kawaii"] .info-col {
     height: auto;
     justify-content: center;
     gap: 10px;
-}
-
-.preview-music[data-style="kawaii"] .preview-music-body {
-    height: calc(100% - 28px);
-    padding: 12px 16px;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
 }
 
 .preview-music[data-style="kawaii"] .p-music-info {
@@ -139,24 +164,55 @@
     color: #ffffff;
 }
 
-.widget-card[data-style="kawaii"] .kawaii-sparkle,
-.preview-card[data-style="kawaii"] .kawaii-sparkle {
-    display: block;
-    position: absolute;
-    color: var(--accent-color, var(--preview-accent));
-    opacity: 0.55;
-    pointer-events: none;
-    user-select: none;
+.widget-card[data-style="kawaii"]:has(.cover-box) .kawaii-sparkle.s1,
+.preview-music[data-style="kawaii"] .kawaii-sparkle.s1 {
+    display: none;
 }
 
-.kawaii-sparkle.s1 {
-    top: 34px;
-    right: 12px;
-    font-size: 11px;
+
+/* === CALENDAR === */
+
+.preview-cal-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
-.kawaii-sparkle.s2 {
-    bottom: 10px;
-    right: 16px;
-    font-size: 13px;
+.widget-card[data-style="kawaii"]:has(.days-grid) {
+    width: 364px !important;
+    height: 205px !important;
+}
+
+#preview-calendar[data-style="kawaii"] {
+    height: 186px !important;
+}
+
+.widget-card[data-style="kawaii"]:has(.days-grid) .widget-body {
+    padding: 12px 16px;
+    gap: 0;
+}
+
+#preview-calendar[data-style="kawaii"] .preview-cal-body {
+    height: calc(100% - 28px);
+    padding: 14px 16px;
+}
+
+.widget-card[data-style="kawaii"] .left-panel,
+#preview-calendar[data-style="kawaii"] .p-left {
+    background: linear-gradient(160deg, var(--bg-color-1, var(--preview-bg-1)), var(--bg-color-2, var(--preview-bg-2)));
+    border-radius: 12px;
+    border: 1.5px solid var(--accent-color, var(--preview-accent));
+    padding: 10px 12px;
+}
+
+.widget-card[data-style="kawaii"] .left-panel::after,
+#preview-calendar[data-style="kawaii"] .p-left::after {
+    display: none;
+}
+
+.widget-card[data-style="kawaii"] .days-grid span.today {
+    border-radius: 6px;
+    box-shadow: 2px 2px 0px color-mix(in srgb, var(--accent-color) 40%, transparent);
 }
