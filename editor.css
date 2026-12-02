@@ -211,14 +211,11 @@ input[type="color"] {
 .preview-card {
     width: 340px;
     height: 165px;
-    border-radius: 22px;
     padding: 16px;
     display: flex;
-    background: linear-gradient(135deg, var(--preview-bg-1) 0%, var(--preview-bg-2) 100%);
     color: var(--preview-text);
     font-family: var(--preview-font);
     transform: scale(var(--preview-scale));
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     transition: all 0.2s;
 }
 
@@ -236,7 +233,6 @@ input[type="color"] {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-right: 1px solid rgba(0, 0, 0, 0.08);
     padding-right: 10px;
 }
 
@@ -287,7 +283,6 @@ input[type="color"] {
 .p-clock-header {
     font-size: 15px;
     font-weight: 700;
-    color: var(--preview-accent);
     margin-bottom: 4px;
 }
 
@@ -341,7 +336,6 @@ input[type="number"] {
 .preview-pomodoro {
     width: 290px;
     height: 295px;
-    border-radius: 26px;
     padding: 18px 20px 16px;
     flex-direction: column;
     align-items: center;
@@ -351,9 +345,7 @@ input[type="number"] {
 .p-pomo-pills {
     width: 100%;
     display: flex;
-    background: rgba(255, 255, 255, 0.28);
     padding: 3px;
-    border-radius: 999px;
 }
 
 .p-pill {
@@ -362,13 +354,10 @@ input[type="number"] {
     font-size: 10px;
     font-weight: 700;
     padding: 6px 4px;
-    border-radius: 999px;
     opacity: 0.78;
 }
 
 .p-pill.active {
-    background: #ffffff;
-    color: var(--preview-accent);
     opacity: 1;
 }
 
@@ -386,9 +375,6 @@ input[type="number"] {
 }
 
 .p-pomo-btn {
-    background: #ffffff;
-    color: var(--preview-accent);
-    border-radius: 999px;
     padding: 10px 36px;
     font-size: 12px;
     font-weight: 800;
@@ -405,9 +391,6 @@ input[type="number"] {
 .p-circle {
     width: 30px;
     height: 30px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: rgba(255, 255, 255, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -420,15 +403,13 @@ input[type="number"] {
 .p-pomo-track {
     width: 100%;
     height: 4px;
-    background: var(--preview-accent);
-    border-radius: 999px;
     overflow: hidden;
 }
 
 .p-pomo-fill {
     width: 100%;
     height: 100%;
-    background: #ffffff;
+    background: var(--preview-accent);
 }
 
 .preview-music {
@@ -444,13 +425,10 @@ input[type="number"] {
     width: 92px;
     height: 92px;
     flex-shrink: 0;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--preview-accent);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 .p-music-cover .material-symbols-outlined {
@@ -505,8 +483,6 @@ input[type="number"] {
 .p-music-btn {
     width: 26px;
     height: 26px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -519,6 +495,4 @@ input[type="number"] {
 .p-music-btn.play {
     width: 30px;
     height: 30px;
-    background: var(--preview-accent);
-    color: #ffffff;
 }

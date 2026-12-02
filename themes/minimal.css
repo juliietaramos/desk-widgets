@@ -1,0 +1,109 @@
+/* === BASE / SOFT CARD === */
+
+.widget-card[data-style="minimal"],
+.clock-card[data-style="minimal"],
+.pomodoro-card[data-style="minimal"],
+.preview-card[data-style="minimal"] {
+    background: linear-gradient(135deg, var(--bg-color-1, var(--preview-bg-1)) 0%, var(--bg-color-2, var(--preview-bg-2)) 100%);
+    color: var(--text-color, var(--preview-text));
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* === MUSIC === */
+
+.widget-card[data-style="minimal"] .cover-box,
+.preview-music[data-style="minimal"] .p-music-cover {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.widget-card[data-style="minimal"] .ctrl-btn,
+.preview-music[data-style="minimal"] .p-music-btn {
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--text-color, var(--preview-text));
+}
+
+.widget-card[data-style="minimal"] .ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.widget-card[data-style="minimal"] .ctrl-btn.play-btn,
+.preview-music[data-style="minimal"] .p-music-btn.play {
+    background: var(--accent-color, var(--preview-accent));
+    color: #ffffff;
+}
+
+/* === CALENDAR === */
+
+.widget-card[data-style="minimal"] .left-panel,
+#preview-calendar[data-style="minimal"] .p-left {
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.widget-card[data-style="minimal"] .days-grid span.today {
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+/* === CLOCK === */
+
+.clock-card[data-style="minimal"] .clock-header,
+#preview-clock[data-style="minimal"] .p-clock-header {
+    color: var(--accent-color, var(--preview-accent));
+}
+
+/* === POMODORO === */
+
+.pomodoro-card[data-style="minimal"],
+#preview-pomodoro[data-style="minimal"] {
+    border-radius: 28px;
+}
+
+.pomodoro-card[data-style="minimal"] .mode-pills,
+#preview-pomodoro[data-style="minimal"] .p-pomo-pills {
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+}
+
+.pomodoro-card[data-style="minimal"] .mode-btn,
+#preview-pomodoro[data-style="minimal"] .p-pill {
+    border-radius: 999px;
+}
+
+.pomodoro-card[data-style="minimal"] .mode-btn.active,
+#preview-pomodoro[data-style="minimal"] .p-pill.active {
+    background: #ffffff;
+    color: var(--accent-color, var(--preview-accent));
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.pomodoro-card[data-style="minimal"] .btn-main,
+#preview-pomodoro[data-style="minimal"] .p-pomo-btn {
+    background: #ffffff;
+    color: var(--accent-color, var(--preview-accent));
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pomodoro-card[data-style="minimal"] .circle-btn,
+#preview-pomodoro[data-style="minimal"] .p-circle {
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.25);
+    color: var(--text-color, var(--preview-text));
+}
+
+.pomodoro-card[data-style="minimal"] .circle-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.pomodoro-card[data-style="minimal"] .progress-track,
+#preview-pomodoro[data-style="minimal"] .p-pomo-track {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+}
