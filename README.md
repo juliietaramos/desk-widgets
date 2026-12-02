@@ -1,20 +1,32 @@
 # Desk Widgets
 
-Suite modular de widgets minimalistas y personalizables para escritorio desarrollada con **Electron**, **HTML5**, **CSS3** y **JavaScript** puro. Permite colocar ventanas flotantes y transparentes en el escritorio y configurarlas de forma independiente desde un editor visual centralizado.
+Suite modular de widgets personalizables para escritorio desarrollada con **Electron**, **HTML5**, **CSS3** y **JavaScript** puro. Permite colocar ventanas flotantes y transparentes en el escritorio y configurarlas de forma independiente desde un editor visual centralizado.
 
 ---
 
 ## Widgets incluidos
 
 - **Calendario (`widgets/calendar`):** Muestra el mes, el número del día, el día de la semana y la grilla completa del mes actual con el día de hoy resaltado.
-- **Hora (`widgets/clock`):** Reloj digital minimalista con actualización en tiempo real y fecha abreviada en la cabecera.
+- **Hora (`widgets/clock`):** Reloj digital con actualización en tiempo real y fecha abreviada en la cabecera.
 - **Pomodoro (`widgets/pomodoro`):** Temporizador de cuenta regresiva con modos *Pomodoro*, *Break corto* y *Break largo*, barra de progreso dinámica, contador de rondas configurables antes del descanso largo y alarma sonora sintetizada mediante Web Audio API.
+- **Música (`widgets/music`):** Reproductor compacto sincronizado con las sesiones multimedia activas de Windows mediante PowerShell (`media-helper.ps1`), mostrando título, artista, carátula, barra de progreso y controles de reproducción (*Anterior*, *Play/Pausa*, *Siguiente*).
+
+---
+
+## Estilos visuales (`themes/`)
+
+La arquitectura separa la estructura de cada widget de su identidad visual mediante hojas de estilo modulares y paletas predeterminadas configuradas en `styles.js`:
+
+- **Minimalista (`themes/minimal.css`):** Tarjetas suaves con bordes redondeados, degradados pastel y sombras difusas.
+- **Kawaii Retro (`themes/kawaii.css`):** Estética de ventana retro *Cyber-Kawaii* con barra superior (`♥`), bordes marcados, sombras sólidas desplazadas, destellos decorativos y paleta oscura de alto contraste con acentos neón.
+
+*(Cada estilo carga su paleta predeterminada al seleccionarlo en el editor, manteniendo la posibilidad de personalizar cada color individualmente).*
 
 ---
 
 ## Características principales
 
-- **Editor centralizado con pestañas:** Interfaz con vista previa en vivo para activar o desactivar cada widget, elegir estilos visuales, personalizar gradientes de fondo, colores de acento y texto, tipografía y escala (`80%` a `135%`).
+- **Editor centralizado con pestañas:** Interfaz con vista previa en vivo para activar o desactivar cada widget, cambiar de estilo visual, personalizar colores de fondo, acento y texto, tipografía y escala (`80%` a `135%`).
 - **Posicionamiento libre y bloqueo:** Cada widget puede desbloquearse para arrastrarlo a cualquier punto de la pantalla y volver a bloquearse para evitar movimientos accidentales.
 - **Acceso rápido:** Doble clic sobre cualquier widget del escritorio (o clic en el ícono de ajustes del Pomodoro / bandeja del sistema) abre el editor directamente en la pestaña correspondiente.
 - **Internacionalización (`i18n.js`):** Soporte completo en **Español (`ES`)** e **Inglés (`EN`)** aplicado en tiempo real tanto al editor como a todos los widgets activos.
@@ -28,6 +40,9 @@ Suite modular de widgets minimalistas y personalizables para escritorio desarrol
 desk-widgets/
 ├── assets/
 │   └── icon.png
+├── themes/
+│   ├── kawaii.css
+│   └── minimal.css
 ├── widgets/
 │   ├── calendar/
 │   │   ├── calendar.html
@@ -37,6 +52,10 @@ desk-widgets/
 │   │   ├── clock.html
 │   │   ├── clock.css
 │   │   └── clock.js
+│   ├── music/
+│   │   ├── music.html
+│   │   ├── music.css
+│   │   └── music.js
 │   └── pomodoro/
 │       ├── pomodoro.html
 │       ├── pomodoro.css
@@ -46,7 +65,9 @@ desk-widgets/
 ├── editor.js
 ├── i18n.js
 ├── main.js
+├── media-helper.ps1
 ├── package.json
+├── styles.js
 └── README.md
 ```
 
@@ -56,7 +77,7 @@ desk-widgets/
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/<juliietaramos>/desk-widgets.git
+   git clone https://github.com/juliietaramos/desk-widgets.git
    cd desk-widgets
    ```
 
