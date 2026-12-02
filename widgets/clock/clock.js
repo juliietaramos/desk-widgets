@@ -14,7 +14,8 @@ function renderClock() {
 
     const hours = String(now.getHours()).padStart(2, '0');
     const minutes = String(now.getMinutes()).padStart(2, '0');
-    document.getElementById('clock-time').textContent = `${hours}:${minutes}`;
+    document.getElementById('clock-hours').textContent = hours;
+    document.getElementById('clock-minutes').textContent = minutes;
 }
 
 ipcRenderer.on('apply-config', (event, data) => {

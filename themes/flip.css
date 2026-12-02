@@ -1,0 +1,370 @@
+/* === SHARED FLIP TILE MIXIN === */
+
+.clock-card[data-style="flip"] .flip-tile,
+#preview-clock[data-style="flip"] .flip-tile,
+.pomodoro-card[data-style="flip"] .flip-tile,
+#preview-pomodoro[data-style="flip"] .flip-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(180deg,
+            var(--bg-color-1, var(--preview-bg-1)) 0%,
+            var(--bg-color-1, var(--preview-bg-1)) 49%,
+            #000000 49%,
+            #000000 51%,
+            color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 90%, var(--bg-color-2, var(--preview-bg-2)) 10%) 51%,
+            var(--bg-color-1, var(--preview-bg-1)) 100%);
+    border: 1px solid color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 55%, #ffffff 10%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--text-color, var(--preview-text));
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-card[data-style="flip"] .time-colon,
+#preview-clock[data-style="flip"] .time-colon,
+.pomodoro-card[data-style="flip"] .time-colon,
+#preview-pomodoro[data-style="flip"] .time-colon {
+    display: none;
+}
+
+/* === CLOCK: TWO SEPARATE FLIP CARDS (NO DATE) === */
+
+.clock-card[data-style="flip"],
+#preview-clock[data-style="flip"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    position: relative;
+}
+
+.clock-card[data-style="flip"] .clock-header,
+#preview-clock[data-style="flip"] .p-clock-header {
+    display: none !important;
+}
+
+.clock-card[data-style="flip"] .clock-body,
+#preview-clock[data-style="flip"] .preview-clock-body {
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-card[data-style="flip"] .clock-time,
+#preview-clock[data-style="flip"] .p-clock-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.clock-card[data-style="flip"] .flip-tile {
+    width: 142px;
+    height: 134px;
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+#preview-clock[data-style="flip"] .flip-tile {
+    width: 126px;
+    height: 118px;
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+/* === POMODORO: DUAL FLIP DISPLAY + TACTILE CONSOLE === */
+
+.pomodoro-card[data-style="flip"],
+#preview-pomodoro[data-style="flip"] {
+    border-radius: 14px !important;
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border: 1px solid color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #ffffff 10%) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.pomodoro-card[data-style="flip"] .timer-display,
+#preview-pomodoro[data-style="flip"] .p-pomo-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 2px 0;
+}
+
+.pomodoro-card[data-style="flip"] .flip-tile {
+    width: 118px;
+    height: 98px;
+    font-size: 56px;
+    font-weight: 800;
+    border-radius: 12px;
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 75%, #000000) 0%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 58%, #000000) 49.2%,
+            #080606 49.2%,
+            #080606 50.8%,
+            var(--bg-color-2, var(--preview-bg-2)) 50.8%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 85%, #000000) 100%);
+}
+
+#preview-pomodoro[data-style="flip"] .flip-tile {
+    width: 108px;
+    height: 88px;
+    font-size: 50px;
+    font-weight: 800;
+    border-radius: 12px;
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 75%, #000000) 0%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 58%, #000000) 49.2%,
+            #080606 49.2%,
+            #080606 50.8%,
+            var(--bg-color-2, var(--preview-bg-2)) 50.8%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 85%, #000000) 100%);
+}
+
+.pomodoro-card[data-style="flip"] .mode-pills,
+#preview-pomodoro[data-style="flip"] .p-pomo-pills {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    padding: 0 0 6px 0;
+    gap: 6px;
+}
+
+.pomodoro-card[data-style="flip"] .mode-btn,
+#preview-pomodoro[data-style="flip"] .p-pill {
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 10px;
+    color: var(--text-color, var(--preview-text));
+    border: 1px solid transparent;
+}
+
+.pomodoro-card[data-style="flip"] .mode-btn.active,
+#preview-pomodoro[data-style="flip"] .p-pill.active {
+    background: var(--bg-color-2, var(--preview-bg-2));
+    border-color: var(--accent-color, var(--preview-accent));
+    color: var(--text-color, var(--preview-text));
+}
+
+.pomodoro-card[data-style="flip"] .cycle-indicator,
+#preview-pomodoro[data-style="flip"] .p-pomo-round {
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    color: var(--accent-color, var(--preview-accent));
+    opacity: 0.9;
+}
+
+.pomodoro-card[data-style="flip"] .btn-main,
+#preview-pomodoro[data-style="flip"] .p-pomo-btn {
+    background: var(--accent-color, var(--preview-accent));
+    color: var(--bg-color-1, var(--preview-bg-1));
+    border-radius: 6px;
+    letter-spacing: 2.5px;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--accent-color, var(--preview-accent)) 55%, #000000);
+}
+
+.pomodoro-card[data-style="flip"] .circle-btn,
+#preview-pomodoro[data-style="flip"] .p-circle {
+    border-radius: 6px;
+    background: var(--bg-color-2, var(--preview-bg-2));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-color, var(--preview-text));
+}
+
+.pomodoro-card[data-style="flip"] .progress-track,
+#preview-pomodoro[data-style="flip"] .p-pomo-track {
+    background: color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 45%, #000000);
+    border-radius: 2px;
+    height: 4px;
+}
+
+/* === CALENDAR: VERTICAL FLIP BOARD (SINGLE COLUMN) === */
+
+.widget-card[data-style="flip"]:has(.days-grid),
+#preview-calendar[data-style="flip"] {
+    border-radius: 16px !important;
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border: 1px solid color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 55%, #ffffff 10%) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.widget-card[data-style="flip"]:has(.days-grid) {
+    width: 340px !important;
+    height: 290px !important;
+    padding: 16px 18px !important;
+}
+
+.widget-card[data-style="flip"]:has(.days-grid) .widget-body {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+.widget-card[data-style="flip"] .big-day,
+.widget-card[data-style="flip"] .weekday {
+    display: none !important;
+}
+
+.widget-card[data-style="flip"] .left-panel,
+#preview-calendar[data-style="flip"] .p-left {
+    width: auto !important;
+    min-width: 175px;
+    height: auto !important;
+    padding: 8px 24px !important;
+    border-radius: 10px;
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 85%, #000000) 0%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #000000) 49.2%,
+            #000000 49.2%,
+            #000000 50.8%,
+            var(--bg-color-2, var(--preview-bg-2)) 50.8%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 92%, #000000) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#preview-calendar[data-style="flip"] .p-left {
+    min-width: 96px;
+    height: 112px !important;
+    padding: 10px 12px !important;
+    flex-direction: column;
+}
+
+.widget-card[data-style="flip"] .left-panel::after,
+#preview-calendar[data-style="flip"] .p-left::after {
+    display: none;
+}
+
+.widget-card[data-style="flip"] .month,
+#preview-calendar[data-style="flip"] .p-month {
+    color: var(--text-color, var(--preview-text)) !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+#preview-calendar[data-style="flip"] .p-month {
+    font-size: 12px !important;
+    color: var(--accent-color, var(--preview-accent)) !important;
+}
+
+.widget-card[data-style="flip"] .right-panel {
+    width: 100% !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.widget-card[data-style="flip"] .weekdays-header {
+    width: 100%;
+    gap: 6px !important;
+}
+
+.widget-card[data-style="flip"] .weekdays-header span {
+    height: 26px;
+    border-radius: 6px;
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 82%, #000000) 0%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 62%, #000000) 49%,
+            #000000 49%,
+            #000000 51%,
+            var(--bg-color-2, var(--preview-bg-2)) 51%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 90%, #000000) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-color, var(--preview-text)) !important;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.widget-card[data-style="flip"] .days-grid {
+    width: 100%;
+    gap: 5px 6px !important;
+}
+
+.widget-card[data-style="flip"] .days-grid span {
+    height: 26px;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-color, var(--preview-text));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.widget-card[data-style="flip"] .days-grid span.today {
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 85%, #000000) 0%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #000000) 49%,
+            #000000 49%,
+            #000000 51%,
+            var(--bg-color-2, var(--preview-bg-2)) 51%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 90%, #000000) 100%) !important;
+    border: 1.5px solid var(--accent-color, var(--preview-accent)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent-color, var(--preview-accent)) 45%, transparent);
+}
+
+/* === MUSIC: AUDIO DECK === */
+
+.widget-card[data-style="flip"]:has(.cover-box),
+.preview-music[data-style="flip"] {
+    border-radius: 14px !important;
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border: 1px solid color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #ffffff 10%) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+.widget-card[data-style="flip"] .cover-box,
+.preview-music[data-style="flip"] .p-music-cover {
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--bg-color-2, var(--preview-bg-2)), color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #000000));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--accent-color, var(--preview-accent));
+}
+
+.widget-card[data-style="flip"] .fallback-icon {
+    color: var(--accent-color, var(--preview-accent));
+}
+
+.widget-card[data-style="flip"] .progress-track,
+.preview-music[data-style="flip"] .p-music-bar {
+    background: color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 55%, #000000);
+    border-radius: 2px;
+}
+
+.widget-card[data-style="flip"] .ctrl-btn,
+.preview-music[data-style="flip"] .p-music-btn {
+    border-radius: 6px;
+    background: var(--bg-color-2, var(--preview-bg-2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-color, var(--preview-text));
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.widget-card[data-style="flip"] .ctrl-btn.play-btn,
+.preview-music[data-style="flip"] .p-music-btn.play {
+    background: var(--accent-color, var(--preview-accent));
+    color: var(--bg-color-1, var(--preview-bg-1));
+    border-color: var(--accent-color, var(--preview-accent));
+}

@@ -36,8 +36,8 @@ function updatePomoPreviewText() {
     const t = translations[currentLang] || translations.es;
     const mins = String(parseInt($('focusMinutes')?.value, 10) || 25).padStart(2, '0');
     const cycles = parseInt($('cyclesBeforeLong')?.value, 10) || 4;
-    setText('p-pomo-time', `${mins}:00`);
-    setText('p-pomo-round', `${t.pomoRound || 'Ronda'} 1 / ${cycles}`);
+    setText('p-pomo-minutes', mins);
+    setText('p-pomo-seconds', '00'); setText('p-pomo-round', `${t.pomoRound || 'Ronda'} 1 / ${cycles}`);
 }
 
 function updateLockButton() {

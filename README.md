@@ -8,8 +8,8 @@ Suite modular de widgets personalizables para escritorio desarrollada con **Elec
 
 - **Calendario (`widgets/calendar`):** Muestra el mes, el número del día, el día de la semana y la grilla completa del mes actual con el día de hoy resaltado.
 - **Hora (`widgets/clock`):** Reloj digital con actualización en tiempo real y fecha abreviada en la cabecera.
-- **Pomodoro (`widgets/pomodoro`):** Temporizador de cuenta regresiva con modos *Pomodoro*, *Break corto* y *Break largo*, barra de progreso dinámica, contador de rondas configurables antes del descanso largo y alarma sonora sintetizada mediante Web Audio API.
-- **Música (`widgets/music`):** Reproductor compacto sincronizado con las sesiones multimedia activas de Windows mediante PowerShell (`media-helper.ps1`), mostrando título, artista, carátula, barra de progreso y controles de reproducción (*Anterior*, *Play/Pausa*, *Siguiente*).
+- **Pomodoro (`widgets/pomodoro`):** Temporizador de cuenta regresiva con modos _Pomodoro_, _Break corto_ y _Break largo_, barra de progreso dinámica, contador de rondas configurables antes del descanso largo y alarma sonora sintetizada mediante Web Audio API.
+- **Música (`widgets/music`):** Reproductor compacto sincronizado con las sesiones multimedia activas de Windows mediante PowerShell (`media-helper.ps1`), mostrando título, artista, ícono musical, barra de progreso y controles de reproducción (_Anterior_, _Play/Pausa_, _Siguiente_).
 
 ---
 
@@ -18,9 +18,9 @@ Suite modular de widgets personalizables para escritorio desarrollada con **Elec
 La arquitectura separa la estructura de cada widget de su identidad visual mediante hojas de estilo modulares y paletas predeterminadas configuradas en `styles.js`:
 
 - **Minimalista (`themes/minimal.css`):** Tarjetas suaves con bordes redondeados, degradados pastel y sombras difusas.
-- **Kawaii Retro (`themes/kawaii.css`):** Estética de ventana retro *Cyber-Kawaii* con barra superior (`♥`), bordes marcados, sombras sólidas desplazadas, destellos decorativos y paleta oscura de alto contraste con acentos neón.
+- **Kawaii Retro (`themes/kawaii.css`):** Estética de ventana retro _Cyber-Kawaii_ con barra superior (`♥`), bordes marcados, sombras sólidas desplazadas, destellos decorativos y paleta oscura de alto contraste con acentos neón.
 
-*(Cada estilo carga su paleta predeterminada al seleccionarlo en el editor, manteniendo la posibilidad de personalizar cada color individualmente).*
+_(Cada estilo carga su paleta predeterminada al seleccionarlo en el editor, manteniendo la posibilidad de personalizar cada color individualmente)._
 
 ---
 
@@ -76,12 +76,14 @@ desk-widgets/
 ## Instalación y ejecución
 
 1. **Clonar el repositorio:**
+
    ```bash
    git clone https://github.com/juliietaramos/desk-widgets.git
    cd desk-widgets
    ```
 
 2. **Instalar dependencias:**
+
    ```bash
    npm install
    ```
@@ -95,7 +97,7 @@ desk-widgets/
 
 ## Tecnologías utilizadas
 
-- [Electron](https://www.electronjs.org/) — Gestión de ventanas transparentes sin marco, bandeja del sistema (*Tray*) y comunicación entre procesos (`ipcMain` / `ipcRenderer`).
+- [Electron](https://www.electronjs.org/) — Gestión de ventanas transparentes sin marco, bandeja del sistema (_Tray_) y comunicación entre procesos (`ipcMain` / `ipcRenderer`).
 - **HTML5 / CSS3** — Inyección dinámica de variables CSS (`insertCSS`) para tematización en tiempo real sin recargar ventanas.
 - **JavaScript (ES6+)** — Lógica de temporizadores, renderizado de calendario, internacionalización y Web Audio API.
 - [Google Material Symbols](https://fonts.google.com/icons) — Iconografía de controles y pestañas.

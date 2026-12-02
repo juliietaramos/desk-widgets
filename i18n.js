@@ -44,6 +44,7 @@ const translations = {
         musicIdleTitle: 'Nada reproduciéndose',
         musicIdleSubtitle: 'Reproducí música o videos',
         styleKawaii: 'Kawaii Retro',
+        styleFlip: 'Flip Ejecutivo',
     },
     en: {
         editorTitle: 'Design your Widgets',
@@ -90,6 +91,7 @@ const translations = {
         musicIdleTitle: 'Nothing playing',
         musicIdleSubtitle: 'Play music or videos',
         styleKawaii: 'Retro Kawaii',
+        styleFlip: 'Executive Flip',
     }
 };
 

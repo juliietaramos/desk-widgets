@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="editor.css">
     <link rel="stylesheet" href="themes/kawaii.css">
     <link rel="stylesheet" href="themes/minimal.css">
+    <link rel="stylesheet" href="themes/flip.css">
 </head>
 
 <body>
@@ -142,7 +143,10 @@
                 <div class="p-clock-header">
                     <span id="p-clock-date">Dom 22</span>
                 </div>
-                <div class="p-clock-time">01:23</div>
+                <div id="p-clock-time" class="p-clock-time">
+                    <span class="flip-tile" id="p-clock-hours">01</span><span class="time-colon">:</span><span
+                        class="flip-tile" id="p-clock-minutes">23</span>
+                </div>
             </div>
 
             <span class="kawaii-sparkle s1">✦</span>
@@ -164,7 +168,10 @@
                     <span class="p-pill" id="p-pomo-short">Break corto</span>
                     <span class="p-pill" id="p-pomo-long">Break largo</span>
                 </div>
-                <div class="p-pomo-time" id="p-pomo-time">25:00</div>
+                <div id="p-pomo-time" class="p-pomo-time">
+                    <span class="flip-tile" id="p-pomo-minutes">25</span><span class="time-colon">:</span><span
+                        class="flip-tile" id="p-pomo-seconds">00</span>
+                </div>
                 <div class="p-pomo-round" id="p-pomo-round">Ronda 1 / 4</div>
                 <div class="p-pomo-btn" id="p-pomo-start">START</div>
                 <div class="p-pomo-controls">

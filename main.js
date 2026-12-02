@@ -96,9 +96,10 @@ const widgetTypes = Object.keys(widgetSpecs);
 function getEffectiveDimensions(type, cfg) {
     const spec = widgetSpecs[type];
     const styleMeta = widgetStyles[cfg.style] || widgetStyles.minimal;
+    const extraH = (styleMeta.extraHeightByWidget?.[type] ?? styleMeta.extraHeight) || 0;
     return {
         width: Math.round(spec.baseWidth * cfg.scale),
-        height: Math.round((spec.baseHeight + styleMeta.extraHeight) * cfg.scale)
+        height: Math.round((spec.baseHeight + extraH) * cfg.scale)
     };
 }
 

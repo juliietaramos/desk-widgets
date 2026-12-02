@@ -20,5 +20,19 @@ module.exports = {
             accentColor: '#00f6ed',
             textColor: '#fff8fc'
         }
+    },
+    flip: {
+        labelKey: 'styleFlip',
+        fallback: 'Flip Ejecutivo',
+        extraHeight: 0,
+        extraHeightByWidget: {
+            calendar: 105
+        },
+        defaultColors: {
+            bgColor1: '#0f0a0a',
+            bgColor2: '#3e4a56',
+            accentColor: '#868268',
+            textColor: '#f8f9fa'
+        }
     }
 };
