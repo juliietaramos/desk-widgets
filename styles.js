@@ -28,6 +28,10 @@ module.exports = {
         extraHeightByWidget: {
             calendar: 105
         },
+        sizeByWidget: {
+            pomodoro: { width: 420, height: 245 },
+            music: { width: 380, height: 182 }
+        },
         defaultColors: {
             bgColor1: '#0f0a0a',
             bgColor2: '#3e4a56',

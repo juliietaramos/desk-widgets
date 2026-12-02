@@ -96,6 +96,13 @@ const widgetTypes = Object.keys(widgetSpecs);
 function getEffectiveDimensions(type, cfg) {
     const spec = widgetSpecs[type];
     const styleMeta = widgetStyles[cfg.style] || widgetStyles.minimal;
+    const customSize = styleMeta.sizeByWidget?.[type];
+    if (customSize) {
+        return {
+            width: Math.round(customSize.width * cfg.scale),
+            height: Math.round(customSize.height * cfg.scale)
+        };
+    }
     const extraH = (styleMeta.extraHeightByWidget?.[type] ?? styleMeta.extraHeight) || 0;
     return {
         width: Math.round(spec.baseWidth * cfg.scale),

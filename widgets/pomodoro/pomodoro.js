@@ -36,8 +36,10 @@ function updateUI() {
 
     const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
     const secs = String(remainingSeconds % 60).padStart(2, '0');
-    document.getElementById('timer-minutes').textContent = mins;
-    document.getElementById('timer-seconds').textContent = secs;
+    document.getElementById('timer-m1').textContent = mins[0];
+    document.getElementById('timer-m2').textContent = mins[1];
+    document.getElementById('timer-s1').textContent = secs[0];
+    document.getElementById('timer-s2').textContent = secs[1];
 
     const maxCycles = settings.cyclesBeforeLong || 4;
     const currentRound = (completedFocusSessions % maxCycles) + 1;
