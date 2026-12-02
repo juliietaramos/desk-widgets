@@ -196,13 +196,6 @@ styleInputs.forEach(id => {
     el.addEventListener('change', notifyPreviewChange);
 });
 
-styleInputs.forEach(id => {
-    const el = $(id);
-    if (!el) return;
-    el.addEventListener('input', notifyPreviewChange);
-    el.addEventListener('change', notifyPreviewChange);
-});
-
 $('widgetStyle')?.addEventListener('change', (e) => {
     const selectedStyle = e.target.value;
     const palette = widgetStyles[selectedStyle]?.defaultColors;

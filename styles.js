@@ -15,10 +15,10 @@ module.exports = {
         fallback: 'Kawaii Retro',
         extraHeight: 34,
         defaultColors: {
-            bgColor1: '#ffb7d5',
-            bgColor2: '#e4c1f9',
-            accentColor: '#d81b60',
-            textColor: '#3b1d36'
+            bgColor1: '#ae8ca3',
+            bgColor2: '#1a1b41',
+            accentColor: '#00f6ed',
+            textColor: '#fff8fc'
         }
     }
 };
