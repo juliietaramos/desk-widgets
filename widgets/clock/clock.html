@@ -5,14 +5,28 @@
     <meta charset="UTF-8">
     <title>Clock Widget</title>
     <link rel="stylesheet" href="clock.css">
+    <link rel="stylesheet" href="../../themes/kawaii.css">
 </head>
 
 <body>
     <div class="clock-card" data-style="minimal">
-        <div class="clock-header">
-            <span id="short-date">Dom 22</span>
+        <div class="window-bar">
+            <div class="win-left">
+                <span class="win-heart">♥</span>
+                <span class="win-title">CLOCK</span>
+            </div>
+            <span class="win-close">×</span>
         </div>
-        <div id="clock-time" class="clock-time">01:23</div>
+
+        <div class="clock-body">
+            <div class="clock-header">
+                <span id="short-date">Dom 22</span>
+            </div>
+            <div id="clock-time" class="clock-time">01:23</div>
+        </div>
+
+        <span class="kawaii-sparkle s1">✦</span>
+        <span class="kawaii-sparkle s2">✧</span>
     </div>
     <script src="clock.js"></script>
 </body>
