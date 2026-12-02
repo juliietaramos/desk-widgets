@@ -1,7 +1,8 @@
 const { ipcRenderer } = require('electron');
 const translations = require('./i18n');
+const widgetStyles = require('./styles');
 
-const styleInputs = ['bgColor1', 'bgColor2', 'accentColor', 'textColor', 'fontFamily', 'scale'];
+const styleInputs = ['widgetStyle', 'bgColor1', 'bgColor2', 'accentColor', 'textColor', 'fontFamily', 'scale'];
 const pomoInputs = ['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'cyclesBeforeLong'];
 
 let fullConfig = null;
@@ -20,9 +21,16 @@ function populateStyleOptions() {
     const select = $('widgetStyle');
     if (!select) return;
 
-    select.innerHTML = `
-        <option value="minimal">${t.styleMinimal || 'Minimalista'}</option>
-    `;
+    select.innerHTML = Object.entries(widgetStyles)
+        .map(([key, meta]) => `<option value="${key}">${t[meta.labelKey] || meta.fallback}</option>`)
+        .join('');
+}
+
+function syncStyleSelect(styleValue) {
+    const select = $('widgetStyle');
+    if (!select) return;
+    select.value = styleValue || 'minimal';
+    if (!select.value) select.value = 'minimal';
 }
 
 function updatePomoPreviewText() {
@@ -47,7 +55,8 @@ function updateLockButton() {
 function getCurrentFormValues() {
     const base = {
         enabled: $('enabledToggle')?.checked ?? true,
-        style: $('widgetStyle')?.value || 'minimal', bgColor1: $('bgColor1')?.value || '#fce4ec',
+        style: $('widgetStyle')?.value || 'minimal',
+        bgColor1: $('bgColor1')?.value || '#fce4ec',
         bgColor2: $('bgColor2')?.value || '#e1f5fe',
         accentColor: $('accentColor')?.value || '#ad1457',
         textColor: $('textColor')?.value || '#2c2c2c',
@@ -68,9 +77,16 @@ function getCurrentFormValues() {
 function notifyPreviewChange() {
     const values = getCurrentFormValues();
     setText('scale-val', Math.round(values.scale * 100) + '%');
-    if (fullConfig && fullConfig.widgets?.[activeTab]) {
+
+    if (fullConfig?.widgets?.[activeTab]) {
         fullConfig.widgets[activeTab] = { ...fullConfig.widgets[activeTab], ...values };
     }
+
+    const previewEl = $(`preview-${activeTab}`);
+    if (previewEl) {
+        previewEl.dataset.style = values.style;
+    }
+
     ipcRenderer.send('preview-theme', values);
 }
 
@@ -89,7 +105,7 @@ function switchTab(tabName) {
 
     populateStyleOptions();
 
-    if (!fullConfig || !fullConfig.widgets?.[tabName]) return;
+    if (!fullConfig?.widgets?.[tabName]) return;
 
     const wCfg = fullConfig.widgets[tabName];
 
@@ -101,12 +117,12 @@ function switchTab(tabName) {
     }
 
     if ($('enabledToggle')) $('enabledToggle').checked = wCfg.enabled;
-    if ($('widgetStyle')) {
-        $('widgetStyle').value = wCfg.style || 'minimal';
-        if (!$('widgetStyle').value) $('widgetStyle').value = 'minimal';
-    }
+    syncStyleSelect(wCfg.style);
+
     styleInputs.forEach(id => {
-        if ($(id) && wCfg[id] !== undefined) $(id).value = wCfg[id];
+        if (id !== 'widgetStyle' && $(id) && wCfg[id] !== undefined) {
+            $(id).value = wCfg[id];
+        }
     });
 
     updateLockButton();
@@ -121,6 +137,7 @@ function applyLanguage() {
     setText('tab-calendar', t.tabCalendar);
     setText('tab-clock', t.tabClock);
     setText('tab-pomodoro', t.tabPomodoro);
+    setText('tab-music', t.tabMusic);
     setText('lbl-enable', t.enableWidget);
     setText('lbl-style', t.styleLabel);
     setText('lbl-bg1', t.bgColor1);
@@ -142,7 +159,6 @@ function applyLanguage() {
     setText('p-pomo-short', t.pomoShort);
     setText('p-pomo-long', t.pomoLong);
     setText('p-pomo-start', t.pomoStart);
-    setText('tab-music', t.tabMusic);
 
     if (t.months) setText('p-month', t.months[11]);
     if (t.weekdays) setText('p-weekday', t.weekdays[2]);
@@ -152,9 +168,8 @@ function applyLanguage() {
     if ($('hint-text') && t.hintHtml) $('hint-text').innerHTML = t.hintHtml;
 
     populateStyleOptions();
-    if (fullConfig && fullConfig.widgets?.[activeTab] && $('widgetStyle')) {
-        $('widgetStyle').value = fullConfig.widgets[activeTab].style || 'minimal';
-        if (!$('widgetStyle').value) $('widgetStyle').value = 'minimal';
+    if (fullConfig?.widgets?.[activeTab]) {
+        syncStyleSelect(fullConfig.widgets[activeTab].style);
     }
     updateLockButton();
     updatePomoPreviewText();

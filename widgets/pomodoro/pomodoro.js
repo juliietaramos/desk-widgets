@@ -2,6 +2,8 @@ const { ipcRenderer } = require('electron');
 const translations = require('../../i18n');
 
 let currentLang = 'es';
+const card = document.querySelector('.pomodoro-card');
+
 let settings = {
     focusMinutes: 25,
     shortBreakMinutes: 5,
@@ -144,7 +146,7 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => setMode(btn.dataset.mode, false));
 });
 
-document.querySelector('.pomodoro-card').addEventListener('dblclick', (e) => {
+card.addEventListener('dblclick', (e) => {
     if (e.target.closest('button')) return;
     ipcRenderer.send('open-editor', 'pomodoro');
 });
@@ -165,7 +167,8 @@ ipcRenderer.on('apply-config', (event, data) => {
         cyclesBeforeLong: cfg.cyclesBeforeLong || 4
     };
 
-    document.querySelector('.pomodoro-card').classList.toggle('unlocked', !cfg.locked);
+    card.classList.toggle('unlocked', !cfg.locked);
+    card.dataset.style = cfg.style || 'minimal';
 
     if (timesChanged && !timerInterval) {
         totalSeconds = getDurationForMode(currentMode);

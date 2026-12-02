@@ -2,6 +2,7 @@ const { ipcRenderer } = require('electron');
 const translations = require('../../i18n');
 
 let currentLang = 'es';
+const card = document.querySelector('.widget-card');
 
 function renderCalendar() {
     const t = translations[currentLang] || translations.es;
@@ -40,11 +41,12 @@ function renderCalendar() {
 ipcRenderer.on('apply-config', (event, data) => {
     currentLang = data.lang || 'es';
     const cfg = data.config;
-    document.querySelector('.widget-card').classList.toggle('unlocked', !cfg.locked);
+    card.classList.toggle('unlocked', !cfg.locked);
+    card.dataset.style = cfg.style || 'minimal';
     renderCalendar();
 });
 
-document.querySelector('.widget-card').addEventListener('dblclick', () => {
+card.addEventListener('dblclick', () => {
     ipcRenderer.send('open-editor', 'calendar');
 });
 

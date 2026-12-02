@@ -1,3 +1,4 @@
+const widgetStyles = require('./styles');
 const { execFile } = require('child_process');
 const { app, BrowserWindow, ipcMain, Tray, Menu, nativeImage } = require('electron');
 const path = require('path');
@@ -90,31 +91,43 @@ const widgetSpecs = {
     }
 };
 
+const widgetTypes = Object.keys(widgetSpecs);
+
+function getEffectiveDimensions(type, cfg) {
+    const spec = widgetSpecs[type];
+    const styleMeta = widgetStyles[cfg.style] || widgetStyles.minimal;
+    return {
+        width: Math.round(spec.baseWidth * cfg.scale),
+        height: Math.round((spec.baseHeight + styleMeta.extraHeight) * cfg.scale)
+    };
+}
+
+function sanitizeWidgetConfig(type, raw = {}) {
+    const merged = { ...defaultConfig.widgets[type], ...raw };
+    if (!widgetStyles[merged.style]) {
+        merged.style = 'minimal';
+    }
+    return merged;
+}
+
 function loadConfig() {
     try {
         if (fs.existsSync(configPath)) {
             const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8'));
             if (!parsed.widgets) {
                 const { lang, ...legacyCalendar } = parsed;
-                return {
-                    lang: lang || 'es',
-                    widgets: {
-                        calendar: { ...defaultConfig.widgets.calendar, ...legacyCalendar },
-                        clock: { ...defaultConfig.widgets.clock },
-                        pomodoro: { ...defaultConfig.widgets.pomodoro },
-                        music: { ...defaultConfig.widgets.music }
-                    }
-                };
-            }
-            return {
-                lang: parsed.lang || 'es',
-                widgets: {
-                    calendar: { ...defaultConfig.widgets.calendar, ...(parsed.widgets.calendar || {}) },
-                    clock: { ...defaultConfig.widgets.clock, ...(parsed.widgets.clock || {}) },
-                    pomodoro: { ...defaultConfig.widgets.pomodoro, ...(parsed.widgets.pomodoro || {}) },
-                    music: { ...defaultConfig.widgets.music, ...(parsed.widgets.music || {}) }
+                const widgets = {};
+                for (const type of widgetTypes) {
+                    widgets[type] = sanitizeWidgetConfig(type, type === 'calendar' ? legacyCalendar : {});
                 }
-            };
+                return { lang: lang || 'es', widgets };
+            }
+
+            const widgets = {};
+            for (const type of widgetTypes) {
+                widgets[type] = sanitizeWidgetConfig(type, parsed.widgets[type]);
+            }
+            return { lang: parsed.lang || 'es', widgets };
         }
     } catch (e) { }
     return JSON.parse(JSON.stringify(defaultConfig));
@@ -124,8 +137,8 @@ function saveConfig(newConfig) {
     fs.writeFileSync(configPath, JSON.stringify(newConfig, null, 2));
 }
 
-const widgetWindows = { calendar: null, clock: null, pomodoro: null, music:null };
-const widgetCssKeys = { calendar: null, clock: null, pomodoro: null, music: null };
+const widgetWindows = Object.fromEntries(widgetTypes.map(t => [t, null]));
+const widgetCssKeys = Object.fromEntries(widgetTypes.map(t => [t, null]));
 let editorWin = null;
 let editorCssKey = null;
 let tray = null;
@@ -171,9 +184,11 @@ function createWidgetWindow(type) {
     const spec = widgetSpecs[type];
     if (!cfg || !cfg.enabled || !spec) return;
 
+    const { width, height } = getEffectiveDimensions(type, cfg);
+
     const win = new BrowserWindow({
-        width: Math.round(spec.baseWidth * cfg.scale),
-        height: Math.round(spec.baseHeight * cfg.scale),
+        width,
+        height,
         x: cfg.x,
         y: cfg.y,
         frame: false,
@@ -213,7 +228,6 @@ function createWidgetWindow(type) {
 
 function syncWidgetWindow(type, fullCfg) {
     const cfg = fullCfg.widgets[type];
-    const spec = widgetSpecs[type];
     const win = widgetWindows[type];
 
     if (!cfg.enabled) {
@@ -224,7 +238,8 @@ function syncWidgetWindow(type, fullCfg) {
     if (!win || win.isDestroyed()) {
         createWidgetWindow(type);
     } else {
-        win.setSize(Math.round(spec.baseWidth * cfg.scale), Math.round(spec.baseHeight * cfg.scale));
+        const { width, height } = getEffectiveDimensions(type, cfg);
+        win.setSize(width, height);
         win.webContents.send('apply-config', { lang: fullCfg.lang, config: cfg });
         injectThemeCSS(win, cfg, type);
     }
@@ -304,20 +319,18 @@ ipcMain.on('toggle-lock', (event, { type, locked }) => {
 ipcMain.on('save-widget-config', (event, { type, lang, widgetCfg }) => {
     const current = loadConfig();
     current.lang = lang;
-    current.widgets[type] = { ...current.widgets[type], ...widgetCfg, locked: true };
+    current.widgets[type] = sanitizeWidgetConfig(type, {
+        ...current.widgets[type],
+        ...widgetCfg,
+        locked: true
+    });
     saveConfig(current);
 
-    syncWidgetWindow('calendar', current);
-    syncWidgetWindow('clock', current);
-    syncWidgetWindow('pomodoro', current);
-    syncWidgetWindow('music', current);
+    widgetTypes.forEach(t => syncWidgetWindow(t, current));
 });
 
 app.whenReady().then(() => {
-    createWidgetWindow('calendar');
-    createWidgetWindow('clock');
-    createWidgetWindow('pomodoro');
-    createWidgetWindow('music');
+    widgetTypes.forEach(t => createWidgetWindow(t));
     createTray();
     startMediaPolling();
 });

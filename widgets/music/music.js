@@ -59,6 +59,7 @@ setInterval(() => {
 ipcRenderer.on('apply-config', (event, { lang, config }) => {
     currentLang = lang || 'es';
     card.classList.toggle('unlocked', !config.locked);
+    card.dataset.style = config.style || 'minimal';
 });
 
 ipcRenderer.on('media-update', (event, data) => {

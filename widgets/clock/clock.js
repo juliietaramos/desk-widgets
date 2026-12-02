@@ -2,6 +2,7 @@ const { ipcRenderer } = require('electron');
 const translations = require('../../i18n');
 
 let currentLang = 'es';
+const card = document.querySelector('.clock-card');
 
 function renderClock() {
     const t = translations[currentLang] || translations.es;
@@ -19,13 +20,12 @@ function renderClock() {
 ipcRenderer.on('apply-config', (event, data) => {
     currentLang = data.lang || 'es';
     const cfg = data.config;
-    const card = document.querySelector('.clock-card');
     card.classList.toggle('unlocked', !cfg.locked);
-    card.dataset.style = cfg.style || 'winged';
+    card.dataset.style = cfg.style || 'minimal';
     renderClock();
 });
 
-document.querySelector('.clock-card').addEventListener('dblclick', () => {
+card.addEventListener('dblclick', () => {
     ipcRenderer.send('open-editor', 'clock');
 });
 
