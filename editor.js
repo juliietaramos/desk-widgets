@@ -2,8 +2,7 @@ const { ipcRenderer } = require('electron');
 const translations = require('./i18n');
 const widgetStyles = require('./styles');
 
-const styleInputs = ['widgetStyle', 'bgColor1', 'bgColor2', 'accentColor', 'textColor', 'fontFamily', 'scale'];
-const pomoInputs = ['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'cyclesBeforeLong'];
+const styleInputs = ['bgColor1', 'bgColor2', 'accentColor', 'textColor', 'fontFamily', 'scale']; const pomoInputs = ['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'cyclesBeforeLong'];
 
 let fullConfig = null;
 let activeTab = 'calendar';
@@ -195,6 +194,25 @@ styleInputs.forEach(id => {
     if (!el) return;
     el.addEventListener('input', notifyPreviewChange);
     el.addEventListener('change', notifyPreviewChange);
+});
+
+styleInputs.forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('input', notifyPreviewChange);
+    el.addEventListener('change', notifyPreviewChange);
+});
+
+$('widgetStyle')?.addEventListener('change', (e) => {
+    const selectedStyle = e.target.value;
+    const palette = widgetStyles[selectedStyle]?.defaultColors;
+    if (palette) {
+        if ($('bgColor1')) $('bgColor1').value = palette.bgColor1;
+        if ($('bgColor2')) $('bgColor2').value = palette.bgColor2;
+        if ($('accentColor')) $('accentColor').value = palette.accentColor;
+        if ($('textColor')) $('textColor').value = palette.textColor;
+    }
+    notifyPreviewChange();
 });
 
 pomoInputs.forEach(id => {

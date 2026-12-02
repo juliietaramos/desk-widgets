@@ -43,6 +43,7 @@ const translations = {
         styleHorizontal: 'Tarjeta horizontal',
         musicIdleTitle: 'Nada reproduciéndose',
         musicIdleSubtitle: 'Reproducí música o videos',
+        styleKawaii: 'Kawaii Retro',
     },
     en: {
         editorTitle: 'Design your Widgets',
@@ -88,6 +89,7 @@ const translations = {
         styleHorizontal: 'Horizontal card',
         musicIdleTitle: 'Nothing playing',
         musicIdleSubtitle: 'Play music or videos',
+        styleKawaii: 'Retro Kawaii',
     }
 };
 
