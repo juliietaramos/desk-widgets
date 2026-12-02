@@ -20,21 +20,9 @@ function populateStyleOptions() {
     const select = $('widgetStyle');
     if (!select) return;
 
-    switch (activeTab) {
-        case 'music':
-            select.innerHTML = `<option value="horizontal">${t.styleHorizontal || 'Tarjeta horizontal'}</option>`;
-            break;
-        case 'calendar':
-            select.innerHTML = `<option value="classic">${t.styleClassic || 'Clásico'}</option>`;
-            break;
-        case 'clock':
-            select.innerHTML = `<option value="minimal">${t.styleMinimal || 'Minimalista'}</option>`;
-            break;
-        case 'pomodoro':
-        default:
-            select.innerHTML = `<option value="pill">${t.stylePill || 'Tarjeta redondeada'}</option>`;
-            break;
-    }
+    select.innerHTML = `
+        <option value="minimal">${t.styleMinimal || 'Minimalista'}</option>
+    `;
 }
 
 function updatePomoPreviewText() {
@@ -59,8 +47,7 @@ function updateLockButton() {
 function getCurrentFormValues() {
     const base = {
         enabled: $('enabledToggle')?.checked ?? true,
-        style: $('widgetStyle')?.value || 'classic',
-        bgColor1: $('bgColor1')?.value || '#fce4ec',
+        style: $('widgetStyle')?.value || 'minimal', bgColor1: $('bgColor1')?.value || '#fce4ec',
         bgColor2: $('bgColor2')?.value || '#e1f5fe',
         accentColor: $('accentColor')?.value || '#ad1457',
         textColor: $('textColor')?.value || '#2c2c2c',
@@ -114,8 +101,10 @@ function switchTab(tabName) {
     }
 
     if ($('enabledToggle')) $('enabledToggle').checked = wCfg.enabled;
-    if ($('widgetStyle') && wCfg.style) $('widgetStyle').value = wCfg.style;
-
+    if ($('widgetStyle')) {
+        $('widgetStyle').value = wCfg.style || 'minimal';
+        if (!$('widgetStyle').value) $('widgetStyle').value = 'minimal';
+    }
     styleInputs.forEach(id => {
         if ($(id) && wCfg[id] !== undefined) $(id).value = wCfg[id];
     });
@@ -164,7 +153,8 @@ function applyLanguage() {
 
     populateStyleOptions();
     if (fullConfig && fullConfig.widgets?.[activeTab] && $('widgetStyle')) {
-        $('widgetStyle').value = fullConfig.widgets[activeTab].style;
+        $('widgetStyle').value = fullConfig.widgets[activeTab].style || 'minimal';
+        if (!$('widgetStyle').value) $('widgetStyle').value = 'minimal';
     }
     updateLockButton();
     updatePomoPreviewText();

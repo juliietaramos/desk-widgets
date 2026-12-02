@@ -2,7 +2,6 @@ const { ipcRenderer } = require('electron');
 const translations = require('../../i18n');
 
 let currentLang = 'es';
-let lastThumb = '';
 
 let currentTitle = '';
 let isPlaying = false;
@@ -10,8 +9,6 @@ let currentPosition = 0;
 let currentDuration = 0;
 
 const card = document.getElementById('widgetCard');
-const coverImg = document.getElementById('coverImg');
-const fallbackIcon = document.getElementById('fallbackIcon');
 const trackTitle = document.getElementById('trackTitle');
 const trackArtist = document.getElementById('trackArtist');
 const progressFill = document.getElementById('progressFill');
@@ -49,12 +46,6 @@ function renderIdle() {
     trackArtist.textContent = t.musicIdleSubtitle || 'Reproducí música o videos';
     playIcon.textContent = 'play_arrow';
     updateProgressUI();
-
-    if (lastThumb !== '') {
-        lastThumb = '';
-        coverImg.classList.add('hidden');
-        fallbackIcon.classList.remove('hidden');
-    }
 }
 
 setInterval(() => {
@@ -81,7 +72,6 @@ ipcRenderer.on('media-update', (event, data) => {
     isPlaying = Boolean(data.isPlaying);
     currentDuration = data.duration || 0;
 
-
     const drift = Math.abs((data.position || 0) - currentPosition);
     if (trackChanged || !isPlaying || drift > 3) {
         currentPosition = data.position || 0;
@@ -91,17 +81,6 @@ ipcRenderer.on('media-update', (event, data) => {
     trackArtist.textContent = data.artist || '—';
     playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
     updateProgressUI();
-
-    if (data.thumbnail && data.thumbnail !== lastThumb) {
-        lastThumb = data.thumbnail;
-        coverImg.src = data.thumbnail;
-        coverImg.classList.remove('hidden');
-        fallbackIcon.classList.add('hidden');
-    } else if (!data.thumbnail && lastThumb !== '') {
-        lastThumb = '';
-        coverImg.classList.add('hidden');
-        fallbackIcon.classList.remove('hidden');
-    }
 });
 
 document.getElementById('prevBtn').addEventListener('click', (e) => {

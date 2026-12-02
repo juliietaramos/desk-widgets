@@ -10,7 +10,7 @@ const defaultConfig = {
     widgets: {
         calendar: {
             enabled: true,
-            style: 'classic',
+            style: 'minimal',
             bgColor1: '#fce4ec',
             bgColor2: '#e1f5fe',
             accentColor: '#ad1457',
@@ -36,7 +36,7 @@ const defaultConfig = {
         },
         pomodoro: {
             enabled: true,
-            style: 'pill',
+            style: 'minimal',
             bgColor1: '#e6a5a1',
             bgColor2: '#dfa09c',
             accentColor: '#b56561',
@@ -53,7 +53,7 @@ const defaultConfig = {
         },
         music: {
             enabled: true,
-            style: 'horizontal',
+            style: 'minimal',
             bgColor1: '#fce4ec',
             bgColor2: '#e1f5fe',
             accentColor: '#ad1457',
