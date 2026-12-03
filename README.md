@@ -1,48 +1,54 @@
 # Desk Widgets
 
-Suite modular de widgets personalizables para escritorio desarrollada con **Electron**, **HTML5**, **CSS3** y **JavaScript** puro. Permite colocar ventanas flotantes y transparentes en el escritorio y configurarlas de forma independiente desde un editor visual centralizado.
+[English](README.md) | [Español](README.es.md)
+
+A modular suite of customizable desktop widgets built with **Electron**, **HTML5**, **CSS3**, and vanilla **JavaScript**. It allows placing floating, transparent widgets on the desktop and configuring each one independently from a centralized visual editor.
 
 ---
 
-## Widgets incluidos
+## Included Widgets
 
-- **Calendario (`widgets/calendar`):** Muestra el mes, el número del día, el día de la semana y la grilla completa del mes actual con el día de hoy resaltado.
-- **Hora (`widgets/clock`):** Reloj digital con actualización en tiempo real y fecha abreviada en la cabecera.
-- **Pomodoro (`widgets/pomodoro`):** Temporizador de cuenta regresiva con modos _Pomodoro_, _Break corto_ y _Break largo_, barra de progreso dinámica, contador de rondas configurables antes del descanso largo y alarma sonora sintetizada mediante Web Audio API.
-- **Música (`widgets/music`):** Reproductor compacto sincronizado con las sesiones multimedia activas de Windows mediante PowerShell (`media-helper.ps1`), mostrando título, artista, ícono musical, barra de progreso y controles de reproducción (_Anterior_, _Play/Pausa_, _Siguiente_).
-
----
-
-## Estilos visuales (`themes/`)
-
-La arquitectura separa la estructura de cada widget de su identidad visual mediante hojas de estilo modulares y paletas predeterminadas configuradas en `styles.js`:
-
-- **Minimalista (`themes/minimal.css`):** Tarjetas suaves con bordes redondeados, degradados pastel y sombras difusas.
-- **Kawaii Retro (`themes/kawaii.css`):** Estética de ventana retro _Cyber-Kawaii_ con barra superior (`♥`), bordes marcados, sombras sólidas desplazadas, destellos decorativos y paleta oscura de alto contraste con acentos neón.
-
-_(Cada estilo carga su paleta predeterminada al seleccionarlo en el editor, manteniendo la posibilidad de personalizar cada color individualmente)._
+- **Calendar (`widgets/calendar`):** Displays the month, year, day number, weekday, and full monthly grid with the current day highlighted.
+- **Clock (`widgets/clock`):** Real-time digital clock with an abbreviated date header.
+- **Pomodoro (`widgets/pomodoro`):** Countdown timer featuring _Pomodoro_, _Short Break_, and _Long Break_ modes, dynamic progress bar, configurable round counter before a long break, and synthesized sound alert via the Web Audio API.
+- **Music (`widgets/music`):** Compact media player synced with active Windows media sessions through PowerShell (`media-helper.ps1`), displaying track title, artist, album art/icon, progress bar, and playback controls (_Previous_, _Play/Pause_, _Next_).
 
 ---
 
-## Características principales
+## Visual Themes (`themes/`)
 
-- **Editor centralizado con pestañas:** Interfaz con vista previa en vivo para activar o desactivar cada widget, cambiar de estilo visual, personalizar colores de fondo, acento y texto, tipografía y escala (`80%` a `135%`).
-- **Posicionamiento libre y bloqueo:** Cada widget puede desbloquearse para arrastrarlo a cualquier punto de la pantalla y volver a bloquearse para evitar movimientos accidentales.
-- **Acceso rápido:** Doble clic sobre cualquier widget del escritorio (o clic en el ícono de ajustes del Pomodoro / bandeja del sistema) abre el editor directamente en la pestaña correspondiente.
-- **Internacionalización (`i18n.js`):** Soporte completo en **Español (`ES`)** e **Inglés (`EN`)** aplicado en tiempo real tanto al editor como a todos los widgets activos.
-- **Persistencia automática:** Las preferencias visuales, tiempos del Pomodoro y coordenadas (`x`, `y`) de cada widget se guardan automáticamente en `widget-config.json` dentro del directorio de datos de usuario del sistema.
+The architecture separates widget structure from visual identity using modular stylesheets, default color palettes, and per-theme dynamic window sizing defined in `styles.js`:
+
+- **Minimal (`themes/minimal.css`):** Soft rounded cards with pastel gradients and subtle drop shadows.
+- **Kawaii Retro (`themes/kawaii.css`):** _Cyber-Kawaii_ retro window aesthetic featuring a custom top bar (`♥`), crisp borders, hard offset shadows, decorative sparkles, and a high-contrast dark palette with neon accents.
+- **Executive Flip (`themes/flip.css`):** Inspired by mechanical split-flap clocks and boards set in dark rack-style housings, featuring hinged flip cards for digits, weekday headers, and horizontal layouts for Music and Pomodoro.
+- **Retro 90s / OS Classic (`themes/retro90s.css`):** Classic Windows 98 and Winamp aesthetic with 3D beveled borders, striped title bars, recessed LCD screens (`inset`), keypad-style calendar grid, and a tabbed dialog with a segmented block progress bar for Pomodoro.
+
+_(Selecting any theme in the editor automatically applies its default color palette and optimal window dimensions, while still allowing individual color and font customization.)_
 
 ---
 
-## Estructura del proyecto
+## Key Features
+
+- **Centralized Tabbed Editor:** Live preview interface to toggle widgets on/off, switch visual themes, customize background, accent, and text colors, and adjust typography and scale (`80%` to `135%`).
+- **Free Positioning & Lock Toggle:** Unlock any widget to drag it anywhere on screen and lock it back to prevent accidental movement.
+- **Quick Access:** Double-clicking any active desktop widget (or clicking the Pomodoro settings icon / system tray icon) opens the editor directly on the corresponding tab.
+- **Internationalization (`i18n.js`):** Full **English (`EN`)** and **Spanish (`ES`)** support applied in real time across the editor and all active widgets.
+- **Automatic Persistence:** Visual settings, Pomodoro intervals, and screen coordinates (`x`, `y`) for each widget are automatically saved to `widget-config.json` in the system's user data directory.
+
+---
+
+## Project Structure
 
 ```text
 desk-widgets/
 ├── assets/
 │   └── icon.png
 ├── themes/
+│   ├── flip.css
 │   ├── kawaii.css
-│   └── minimal.css
+│   ├── minimal.css
+│   └── retro90s.css
 ├── widgets/
 │   ├── calendar/
 │   │   ├── calendar.html
@@ -68,42 +74,43 @@ desk-widgets/
 ├── media-helper.ps1
 ├── package.json
 ├── styles.js
-└── README.md
+├── README.md
+└── README.es.md
 ```
 
 ---
 
-## Instalación y ejecución
+## Installation & Usage
 
-1. **Clonar el repositorio:**
+1. **Clone the repository:**
 
    ```bash
    git clone https://github.com/juliietaramos/desk-widgets.git
    cd desk-widgets
    ```
 
-2. **Instalar dependencias:**
+2. **Install dependencies:**
 
    ```bash
    npm install
    ```
 
-3. **Ejecutar la aplicación:**
+3. **Run the application:**
    ```bash
    npm start
    ```
 
 ---
 
-## Tecnologías utilizadas
+## Tech Stack
 
-- [Electron](https://www.electronjs.org/) — Gestión de ventanas transparentes sin marco, bandeja del sistema (_Tray_) y comunicación entre procesos (`ipcMain` / `ipcRenderer`).
-- **HTML5 / CSS3** — Inyección dinámica de variables CSS (`insertCSS`) para tematización en tiempo real sin recargar ventanas.
-- **JavaScript (ES6+)** — Lógica de temporizadores, renderizado de calendario, internacionalización y Web Audio API.
-- [Google Material Symbols](https://fonts.google.com/icons) — Iconografía de controles y pestañas.
+- [Electron](https://www.electronjs.org/) — Frameless transparent window management, System Tray integration, and inter-process communication (`ipcMain` / `ipcRenderer`).
+- **HTML5 / CSS3** — Dynamic CSS variable injection (`insertCSS`), CSS Grid, and modular live theming without window reloads.
+- **JavaScript (ES6+)** — Timer state machine, calendar rendering, internationalization, and Web Audio API synthesis.
+- [Google Material Symbols](https://fonts.google.com/icons) — Control and tab iconography.
 
 ---
 
-## Autora
+## Author
 
-Desarrollado por **Julieta Ramos**.
+Developed by Julieta Ramos.
