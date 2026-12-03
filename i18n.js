@@ -49,6 +49,7 @@ const translations = {
         fontRetro: 'Console',
         pomoTaskPlaceholder: 'Agregar tarea del ciclo...',
         pomoClearDone: 'Limpiar hechas',
+        autoStartLabel: 'Iniciar con Windows',
     },
     en: {
         editorTitle: 'Design your Widgets',
@@ -100,6 +101,7 @@ const translations = {
         fontRetro: 'Console',
         pomoTaskPlaceholder: 'Add cycle task...',
         pomoClearDone: 'Clear completed',
+        autoStartLabel: 'Launch at startup',
     }
 };
 

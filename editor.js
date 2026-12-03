@@ -162,6 +162,7 @@ function applyLanguage() {
     setText('p-pomo-long', t.pomoLong);
     setText('p-pomo-start', t.pomoStart);
     setText('opt-retro', t.fontRetro);
+    setText('lbl-autostart', t.autoStartLabel);
 
     if (t.months) setText('p-month', t.months[11]);
     if (t.weekdays) setText('p-weekday', t.weekdays[2]);
@@ -191,6 +192,12 @@ $('enabledToggle')?.addEventListener('change', (e) => {
     const enabled = e.target.checked;
     if (fullConfig?.widgets?.[activeTab]) fullConfig.widgets[activeTab].enabled = enabled;
     ipcRenderer.send('toggle-widget-enabled', { type: activeTab, enabled });
+});
+
+$('autoStartToggle')?.addEventListener('change', (e) => {
+    const openAtLogin = e.target.checked;
+    if (fullConfig) fullConfig.openAtLogin = openAtLogin;
+    ipcRenderer.send('toggle-auto-start', openAtLogin);
 });
 
 styleInputs.forEach(id => {
@@ -250,6 +257,7 @@ $('saveBtn')?.addEventListener('click', () => {
 ipcRenderer.on('load-editor-config', (event, { fullCfg, activeTab: initialTab }) => {
     fullConfig = fullCfg;
     currentLang = fullCfg.lang || 'es';
+    if ($('autoStartToggle')) $('autoStartToggle').checked = Boolean(fullCfg.openAtLogin);
     applyLanguage();
     switchTab(initialTab || 'calendar');
 });

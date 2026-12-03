@@ -8,6 +8,7 @@ const configPath = path.join(app.getPath('userData'), 'widget-config.json');
 
 const defaultConfig = {
     lang: 'es',
+    openAtLogin: false,
     widgets: {
         calendar: {
             enabled: true,
@@ -137,17 +138,26 @@ function loadConfig() {
                 for (const type of widgetTypes) {
                     widgets[type] = sanitizeWidgetConfig(type, type === 'calendar' ? legacyCalendar : {});
                 }
-                return { lang: lang || 'es', widgets };
+                return { lang: lang || 'es', openAtLogin: Boolean(parsed.openAtLogin), widgets };
             }
 
             const widgets = {};
             for (const type of widgetTypes) {
                 widgets[type] = sanitizeWidgetConfig(type, parsed.widgets[type]);
             }
-            return { lang: parsed.lang || 'es', widgets };
+            return { lang: parsed.lang || 'es', openAtLogin: Boolean(parsed.openAtLogin), widgets };
         }
     } catch (e) { }
     return JSON.parse(JSON.stringify(defaultConfig));
+}
+
+function applyAutoStartSetting(openAtLogin) {
+    if (app.isPackaged) {
+        app.setLoginItemSettings({
+            openAtLogin: Boolean(openAtLogin),
+            path: process.execPath
+        });
+    }
 }
 
 function saveConfig(newConfig) {
@@ -208,11 +218,15 @@ function createWidgetWindow(type) {
         height,
         x: cfg.x,
         y: cfg.y,
+        type: 'toolbar',
         frame: false,
         transparent: true,
         resizable: false,
+        minimizable: false,
         skipTaskbar: true,
         hasShadow: false,
+        alwaysOnTop: false,
+        focusable: type === 'pomodoro' || !cfg.locked,
         webPreferences: {
             nodeIntegration: true,
             contextIsolation: false
@@ -256,6 +270,7 @@ function syncWidgetWindow(type, fullCfg) {
         createWidgetWindow(type);
     } else {
         const { width, height } = getEffectiveDimensions(type, cfg);
+        win.setFocusable(type === 'pomodoro' || !cfg.locked);
         win.setSize(width, height);
         win.webContents.send('apply-config', { lang: fullCfg.lang, config: cfg });
         injectThemeCSS(win, cfg, type);
@@ -315,6 +330,13 @@ ipcMain.on('preview-theme', (event, cfg) => {
     injectThemeCSS(editorWin, cfg, 'editor');
 });
 
+ipcMain.on('toggle-auto-start', (event, openAtLogin) => {
+    const current = loadConfig();
+    current.openAtLogin = Boolean(openAtLogin);
+    saveConfig(current);
+    applyAutoStartSetting(current.openAtLogin);
+});
+
 ipcMain.on('toggle-widget-enabled', (event, { type, enabled }) => {
     const current = loadConfig();
     current.widgets[type].enabled = enabled;
@@ -329,6 +351,7 @@ ipcMain.on('toggle-lock', (event, { type, locked }) => {
 
     const win = widgetWindows[type];
     if (win && !win.isDestroyed()) {
+        win.setFocusable(type === 'pomodoro' || !locked);
         win.webContents.send('apply-config', { lang: current.lang, config: current.widgets[type] });
     }
 });
@@ -359,6 +382,8 @@ ipcMain.on('save-widget-config', (event, { type, lang, widgetCfg }) => {
 });
 
 app.whenReady().then(() => {
+    const cfg = loadConfig();
+    applyAutoStartSetting(cfg.openAtLogin);
     widgetTypes.forEach(t => createWidgetWindow(t));
     createTray();
     startMediaPolling();
