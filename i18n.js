@@ -47,6 +47,8 @@ const translations = {
         styleFlip: 'Flip Ejecutivo',
         styleRetro90s: 'Retro 90s (OS Classic)',
         fontRetro: 'Console',
+        pomoTaskPlaceholder: 'Agregar tarea del ciclo...',
+        pomoClearDone: 'Limpiar hechas',
     },
     en: {
         editorTitle: 'Design your Widgets',
@@ -96,6 +98,8 @@ const translations = {
         styleFlip: 'Executive Flip',
         styleRetro90s: 'Retro 90s (Classic OS)',
         fontRetro: 'Console',
+        pomoTaskPlaceholder: 'Add cycle task...',
+        pomoClearDone: 'Clear completed',
     }
 };
 

@@ -293,7 +293,6 @@
 
 /* === POMODORO === */
 
-.pomodoro-body,
 .preview-pomo-body {
     width: 100%;
     height: 100%;
@@ -303,22 +302,27 @@
     justify-content: space-between;
 }
 
-.pomodoro-card[data-style="kawaii"] .mode-btn,
-#preview-pomodoro[data-style="kawaii"] .p-pill {
-    border-radius: 7px;
-    color: var(--text-color, var(--preview-text));
-}
-
 .pomodoro-card[data-style="kawaii"] {
     width: 310px !important;
-    height: 345px !important;
+    min-height: 345px !important;
+    height: auto !important;
 }
 
 #preview-pomodoro[data-style="kawaii"] {
     height: 336px !important;
 }
 
-.pomodoro-card[data-style="kawaii"] .pomodoro-body,
+.pomodoro-card[data-style="kawaii"] .pomodoro-body {
+    width: 100%;
+    height: auto;
+    padding: 14px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+}
+
 #preview-pomodoro[data-style="kawaii"] .preview-pomo-body {
     height: calc(100% - 28px);
     padding: 16px 20px 16px;
@@ -335,6 +339,10 @@
 .pomodoro-card[data-style="kawaii"] .mode-btn,
 #preview-pomodoro[data-style="kawaii"] .p-pill {
     border-radius: 7px;
+    color: var(--text-color, var(--preview-text));
+    padding: 6px 4px;
+    font-size: 10.5px;
+    white-space: nowrap;
 }
 
 .pomodoro-card[data-style="kawaii"] .mode-btn.active,
@@ -366,4 +374,29 @@
     background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 28%, transparent);
     border: 1px solid var(--accent-color, var(--preview-accent));
     height: 6px;
+}
+
+.pomodoro-card[data-style="kawaii"] .pomo-tasks-section {
+    border-top: 1.5px dashed var(--accent-color);
+}
+
+.pomodoro-card[data-style="kawaii"] .pomo-task-input {
+    background: var(--bg-color-2);
+    border: 1.5px solid var(--accent-color);
+    border-radius: 8px;
+}
+
+.pomodoro-card[data-style="kawaii"] .pomo-task-add {
+    background: var(--accent-color);
+    color: #362023;
+    border-radius: 8px;
+}
+
+.pomodoro-card[data-style="kawaii"] .pomo-task-item {
+    background: color-mix(in srgb, var(--bg-color-2) 75%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
+}
+
+.pomodoro-card[data-style="kawaii"] .pomo-task-item.done .pomo-task-check {
+    color: #362023;
 }

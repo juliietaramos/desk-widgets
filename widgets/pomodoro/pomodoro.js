@@ -16,6 +16,54 @@ let completedFocusSessions = 0;
 let totalSeconds = settings.focusMinutes * 60;
 let remainingSeconds = totalSeconds;
 let timerInterval = null;
+let tasks = [];
+
+function saveAndRenderTasks(notifyMain = true) {
+    const section = document.getElementById('pomo-tasks-section');
+    const list = document.getElementById('pomo-task-list');
+    if (!section || !list) return;
+
+    section.classList.toggle('has-tasks', tasks.length > 0);
+    list.innerHTML = '';
+
+    tasks.forEach((task) => {
+        const li = document.createElement('li');
+        li.className = 'pomo-task-item' + (task.done ? ' done' : '');
+
+        const check = document.createElement('button');
+        check.type = 'button';
+        check.className = 'pomo-task-check';
+        check.textContent = task.done ? '✓' : '';
+        check.addEventListener('click', () => {
+            task.done = !task.done;
+            saveAndRenderTasks(true);
+        });
+
+        const label = document.createElement('span');
+        label.className = 'pomo-task-text';
+        label.textContent = task.text;
+        label.addEventListener('click', () => {
+            task.done = !task.done;
+            saveAndRenderTasks(true);
+        });
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'pomo-task-del';
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+            tasks = tasks.filter(t => t.id !== task.id);
+            saveAndRenderTasks(true);
+        });
+
+        li.append(check, label, del);
+        list.appendChild(li);
+    });
+
+    if (notifyMain) {
+        ipcRenderer.send('update-pomodoro-tasks', tasks);
+    }
+}
 
 function getDurationForMode(mode) {
     if (mode === 'short') return (settings.shortBreakMinutes || 5) * 60;
@@ -49,6 +97,11 @@ function updateUI() {
 
     const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
     document.getElementById('progress-fill').style.width = `${pct}%`;
+
+    const taskInput = document.getElementById('pomo-task-input');
+    if (taskInput && t.pomoTaskPlaceholder) {
+        taskInput.placeholder = t.pomoTaskPlaceholder;
+    }
 }
 
 function stopTimer() {
@@ -149,8 +202,21 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => setMode(btn.dataset.mode, false));
 });
 
+const taskForm = document.getElementById('pomo-task-form');
+if (taskForm) {
+    taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('pomo-task-input');
+        const text = input.value.trim();
+        if (!text) return;
+        tasks.push({ id: Date.now(), text, done: false });
+        input.value = '';
+        saveAndRenderTasks(true);
+    });
+}
+
 card.addEventListener('dblclick', (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button, input, form, .pomo-tasks-section')) return;
     ipcRenderer.send('open-editor', 'pomodoro');
 });
 
@@ -177,6 +243,9 @@ ipcRenderer.on('apply-config', (event, data) => {
         totalSeconds = getDurationForMode(currentMode);
         remainingSeconds = totalSeconds;
     }
+
+    tasks = Array.isArray(cfg.tasks) ? cfg.tasks.map(t => ({ ...t })) : [];
+    saveAndRenderTasks(false);
 
     updateUI();
 });

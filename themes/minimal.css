@@ -59,6 +59,23 @@
 
 /* === POMODORO === */
 
+.pomodoro-card[data-style="minimal"] .pomodoro-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.pomodoro-card[data-style="minimal"] .cycle-indicator {
+    margin-top: -2px;
+}
+
+.pomodoro-card[data-style="minimal"] .pomo-tasks-section {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    margin-top: 2px;
+}
+
 .pomodoro-card[data-style="minimal"],
 #preview-pomodoro[data-style="minimal"] {
     border-radius: 28px;
@@ -105,5 +122,16 @@
 .pomodoro-card[data-style="minimal"] .progress-track,
 #preview-pomodoro[data-style="minimal"] .p-pomo-track {
     background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+}
+
+.pomodoro-card[data-style="minimal"] .pomo-task-input,
+.pomodoro-card[data-style="minimal"] .pomo-task-item {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.pomodoro-card[data-style="minimal"] .pomo-task-add {
+    background: #ffffff;
+    color: var(--accent-color);
     border-radius: 999px;
 }

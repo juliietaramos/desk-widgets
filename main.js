@@ -50,7 +50,8 @@ const defaultConfig = {
             focusMinutes: 25,
             shortBreakMinutes: 5,
             longBreakMinutes: 15,
-            cyclesBeforeLong: 4
+            cyclesBeforeLong: 4,
+            tasks: []
         },
         music: {
             enabled: true,
@@ -93,20 +94,28 @@ const widgetSpecs = {
 
 const widgetTypes = Object.keys(widgetSpecs);
 
+function getTasksExtraHeight(type, cfg) {
+    if (type !== 'pomodoro') return 0;
+    const count = Array.isArray(cfg.tasks) ? cfg.tasks.length : 0;
+    const visibleRows = Math.min(count, 4);
+    return 58 + visibleRows * 30;
+}
+
 function getEffectiveDimensions(type, cfg) {
     const spec = widgetSpecs[type];
     const styleMeta = widgetStyles[cfg.style] || widgetStyles.minimal;
+    const tasksExtra = getTasksExtraHeight(type, cfg);
     const customSize = styleMeta.sizeByWidget?.[type];
     if (customSize) {
         return {
             width: Math.round(customSize.width * cfg.scale),
-            height: Math.round(customSize.height * cfg.scale)
+            height: Math.round((customSize.height + tasksExtra) * cfg.scale)
         };
     }
     const extraH = (styleMeta.extraHeightByWidget?.[type] ?? styleMeta.extraHeight) || 0;
     return {
         width: Math.round(spec.baseWidth * cfg.scale),
-        height: Math.round((spec.baseHeight + extraH) * cfg.scale)
+        height: Math.round((spec.baseHeight + extraH + tasksExtra) * cfg.scale)
     };
 }
 
@@ -321,6 +330,18 @@ ipcMain.on('toggle-lock', (event, { type, locked }) => {
     const win = widgetWindows[type];
     if (win && !win.isDestroyed()) {
         win.webContents.send('apply-config', { lang: current.lang, config: current.widgets[type] });
+    }
+});
+
+ipcMain.on('update-pomodoro-tasks', (event, tasks) => {
+    const current = loadConfig();
+    current.widgets.pomodoro.tasks = Array.isArray(tasks) ? tasks : [];
+    saveConfig(current);
+
+    const win = widgetWindows.pomodoro;
+    if (win && !win.isDestroyed()) {
+        const { width, height } = getEffectiveDimensions('pomodoro', current.widgets.pomodoro);
+        win.setSize(width, height);
     }
 });
 

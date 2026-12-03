@@ -89,7 +89,8 @@
 
 .pomodoro-card[data-style="flip"] {
     width: 404px !important;
-    height: 229px !important;
+    min-height: 229px !important;
+    height: auto !important;
     padding: 14px 20px 12px !important;
 }
 
@@ -241,7 +242,21 @@
     color: var(--text-color, var(--preview-text));
 }
 
-.pomodoro-card[data-style="flip"] #settingsBtn,
+.pomodoro-card[data-style="flip"] #settingsBtn {
+    order: 7;
+    position: static;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    opacity: 0.65;
+}
+
+.pomodoro-card[data-style="flip"] #settingsBtn:hover {
+    opacity: 1;
+}
+
 #preview-pomodoro[data-style="flip"] .p-circle:nth-child(2) {
     position: absolute;
     bottom: 10px;
@@ -250,17 +265,32 @@
     height: 26px;
     background: transparent;
     border: none;
-    color: var(--text-color, var(--preview-text));
+    color: var(--preview-text);
     opacity: 0.55;
-}
-
-.pomodoro-card[data-style="flip"] #settingsBtn:hover {
-    opacity: 1;
 }
 
 .pomodoro-card[data-style="flip"] .progress-track,
 #preview-pomodoro[data-style="flip"] .p-pomo-track {
     display: none !important;
+}
+
+.pomodoro-card[data-style="flip"] .pomo-tasks-section {
+    width: 100%;
+    order: 8;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pomodoro-card[data-style="flip"] .pomo-task-input,
+.pomodoro-card[data-style="flip"] .pomo-task-item {
+    background: var(--bg-color-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pomodoro-card[data-style="flip"] .pomo-task-add {
+    background: var(--accent-color);
+    color: var(--bg-color-1);
 }
 
 /* === CALENDAR: VERTICAL FLIP BOARD (SINGLE COLUMN) === */
@@ -462,7 +492,7 @@
 }
 
 .widget-card[data-style="flip"] .track-meta,
-.preview-music[data-style="flip"] .p-music-info > div:first-child {
+.preview-music[data-style="flip"] .p-music-info>div:first-child {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -481,15 +511,13 @@
     font-weight: 800;
     letter-spacing: 1px;
     color: var(--text-color, var(--preview-text));
-    background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 85%, #000000) 0%,
-        color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #000000) 49.2%,
-        #000000 49.2%,
-        #000000 50.8%,
-        var(--bg-color-2, var(--preview-bg-2)) 50.8%,
-        color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 92%, #000000) 100%
-    );
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 85%, #000000) 0%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 65%, #000000) 49.2%,
+            #000000 49.2%,
+            #000000 50.8%,
+            var(--bg-color-2, var(--preview-bg-2)) 50.8%,
+            color-mix(in srgb, var(--bg-color-2, var(--preview-bg-2)) 92%, #000000) 100%);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
