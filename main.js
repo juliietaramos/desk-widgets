@@ -402,7 +402,9 @@ ipcMain.on('editor-ready', (event, requestedTab) => {
     }
 });
 
-const mediaHelperPath = path.join(__dirname, 'media-helper.ps1');
+const mediaHelperPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'app.asar.unpacked', 'media-helper.ps1')
+    : path.join(__dirname, 'media-helper.ps1');
 let isPollingMedia = false;
 
 function runMediaHelper(action = 'get') {
