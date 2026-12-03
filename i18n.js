@@ -45,6 +45,8 @@ const translations = {
         musicIdleSubtitle: 'Reproducí música o videos',
         styleKawaii: 'Kawaii Retro',
         styleFlip: 'Flip Ejecutivo',
+        styleRetro90s: 'Retro 90s (OS Classic)',
+        fontRetro: 'Console',
     },
     en: {
         editorTitle: 'Design your Widgets',
@@ -92,6 +94,8 @@ const translations = {
         musicIdleSubtitle: 'Play music or videos',
         styleKawaii: 'Retro Kawaii',
         styleFlip: 'Executive Flip',
+        styleRetro90s: 'Retro 90s (Classic OS)',
+        fontRetro: 'Console',
     }
 };
 

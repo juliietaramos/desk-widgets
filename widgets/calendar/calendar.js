@@ -10,8 +10,12 @@ function renderCalendar() {
     const year = now.getFullYear();
     const month = now.getMonth();
     const today = now.getDate();
+    const isRetro = card.dataset.style === 'retro90s';
 
-    document.getElementById('month-name').textContent = t.months[month];
+    const monthEl = document.getElementById('month-name');
+    monthEl.textContent = t.months[month];
+    monthEl.dataset.year = year;
+
     document.getElementById('day-number').textContent = String(today).padStart(2, '0');
     document.getElementById('weekday-name').textContent = t.weekdays[now.getDay()];
 
@@ -25,12 +29,14 @@ function renderCalendar() {
     grid.innerHTML = '';
 
     for (let i = 0; i < firstDay; i++) {
-        grid.appendChild(document.createElement('span'));
+        const empty = document.createElement('span');
+        empty.classList.add('empty');
+        grid.appendChild(empty);
     }
 
     for (let d = 1; d <= daysInMonth; d++) {
         const cell = document.createElement('span');
-        cell.textContent = d;
+        cell.textContent = isRetro ? String(d).padStart(2, '0') : d;
         if (d === today) {
             cell.classList.add('today');
         }

@@ -161,6 +161,7 @@ function applyLanguage() {
     setText('p-pomo-short', t.pomoShort);
     setText('p-pomo-long', t.pomoLong);
     setText('p-pomo-start', t.pomoStart);
+    setText('opt-retro', t.fontRetro);
 
     if (t.months) setText('p-month', t.months[11]);
     if (t.weekdays) setText('p-weekday', t.weekdays[2]);

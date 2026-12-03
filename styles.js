@@ -38,5 +38,20 @@ module.exports = {
             accentColor: '#868268',
             textColor: '#f8f9fa'
         }
+    },
+    retro90s: {
+        labelKey: 'styleRetro90s',
+        fallback: 'Retro 90s (OS Classic)',
+        extraHeight: 28,
+        sizeByWidget: {
+            calendar: { width: 380, height: 295 },
+            pomodoro: { width: 350, height: 265 }
+        },
+        defaultColors: {
+            bgColor1: '#c0c0c0',
+            bgColor2: '#000000',
+            accentColor: '#7c7ce0',
+            textColor: '#111111'
+        }
     }
 };

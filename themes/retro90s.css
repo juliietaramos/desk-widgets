@@ -1,0 +1,694 @@
+/* === RETRO 90s: CLASSIC OS & WINAMP WINDOW === */
+
+.widget-card[data-style="retro90s"],
+.clock-card[data-style="retro90s"],
+.pomodoro-card[data-style="retro90s"],
+.preview-card[data-style="retro90s"] {
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border-radius: 0 !important;
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-right: 2px solid #404040 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.35) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 4px !important;
+    gap: 6px !important;
+}
+
+.widget-card[data-style="retro90s"] .window-bar,
+.clock-card[data-style="retro90s"] .window-bar,
+.pomodoro-card[data-style="retro90s"] .window-bar,
+.preview-card[data-style="retro90s"] .window-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+    padding: 0 4px;
+    background: repeating-linear-gradient(180deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(0, 0, 0, 0.28) 2px,
+            rgba(0, 0, 0, 0.28) 3px);
+    border-bottom: 1px solid #808080;
+    flex-shrink: 0;
+}
+
+.widget-card[data-style="retro90s"] .win-left,
+.clock-card[data-style="retro90s"] .win-left,
+.pomodoro-card[data-style="retro90s"] .win-left,
+.preview-card[data-style="retro90s"] .win-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-color-1, var(--preview-bg-1));
+    padding: 0 8px;
+    margin: 0 auto;
+}
+
+.widget-card[data-style="retro90s"] .win-heart,
+.clock-card[data-style="retro90s"] .win-heart,
+.pomodoro-card[data-style="retro90s"] .win-heart,
+.preview-card[data-style="retro90s"] .win-heart {
+    display: none;
+}
+
+.widget-card[data-style="retro90s"] .win-title,
+.clock-card[data-style="retro90s"] .win-title,
+.pomodoro-card[data-style="retro90s"] .win-title,
+.preview-card[data-style="retro90s"] .win-title {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--text-color, var(--preview-text));
+}
+
+.widget-card[data-style="retro90s"] .win-close,
+.clock-card[data-style="retro90s"] .win-close,
+.pomodoro-card[data-style="retro90s"] .win-close,
+.preview-card[data-style="retro90s"] .win-close {
+    width: 14px;
+    height: 14px;
+    font-size: 11px;
+    line-height: 11px;
+    text-align: center;
+    font-weight: 900;
+    background: var(--bg-color-1, var(--preview-bg-1));
+    color: var(--text-color, var(--preview-text));
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+}
+
+/* === MUSIC: WINAMP DECK === */
+
+.widget-card[data-style="retro90s"]:has(.cover-box) {
+    width: 380px !important;
+    height: 168px !important;
+}
+
+.preview-music[data-style="retro90s"] {
+    width: 350px !important;
+    height: 164px !important;
+}
+
+.widget-card[data-style="retro90s"]:has(.cover-box) .widget-body,
+.preview-music[data-style="retro90s"] .preview-music-body {
+    flex: 1;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 4px 6px 6px !important;
+}
+
+.widget-card[data-style="retro90s"] .cover-box,
+.preview-music[data-style="retro90s"] .p-music-cover {
+    width: 112px !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    background: var(--bg-color-2, var(--preview-bg-2)) !important;
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+    box-shadow: inset 1px 1px 0 #000000;
+}
+
+.widget-card[data-style="retro90s"] .fallback-icon,
+.preview-music[data-style="retro90s"] .p-music-cover .material-symbols-outlined {
+    color: var(--accent-color, var(--preview-accent)) !important;
+}
+
+.widget-card[data-style="retro90s"] .info-col,
+.preview-music[data-style="retro90s"] .p-music-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.widget-card[data-style="retro90s"] .track-meta,
+.preview-music[data-style="retro90s"] .p-music-info>div:first-child {
+    padding: 4px 7px;
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 88%, #000000);
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+
+.widget-card[data-style="retro90s"] .track-title,
+.preview-music[data-style="retro90s"] .p-music-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-color, var(--preview-text));
+}
+
+.widget-card[data-style="retro90s"] .track-artist,
+.preview-music[data-style="retro90s"] .p-music-artist {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 4px;
+    margin-top: 3px;
+    display: inline-block;
+    background: var(--bg-color-1, var(--preview-bg-1));
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    color: var(--text-color, var(--preview-text));
+    opacity: 0.9;
+}
+
+.widget-card[data-style="retro90s"] .progress-row,
+.preview-music[data-style="retro90s"] .p-music-bar {
+    width: 100%;
+}
+
+.widget-card[data-style="retro90s"] .progress-track,
+.preview-music[data-style="retro90s"] .p-music-bar {
+    height: 10px !important;
+    border-radius: 0 !important;
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 85%, #000000) !important;
+    border-top: 1px solid #404040 !important;
+    border-left: 1px solid #404040 !important;
+    border-right: 1px solid #ffffff !important;
+    border-bottom: 1px solid #ffffff !important;
+    padding: 1px;
+}
+
+.widget-card[data-style="retro90s"] .progress-fill,
+.preview-music[data-style="retro90s"] .p-music-fill {
+    border-radius: 0 !important;
+    background: var(--accent-color, var(--preview-accent)) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    border-right: 1px solid #404040;
+}
+
+.widget-card[data-style="retro90s"] .time-label {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 1;
+}
+
+.widget-card[data-style="retro90s"] .controls-row,
+.preview-music[data-style="retro90s"] .p-music-controls {
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.widget-card[data-style="retro90s"] .ctrl-btn,
+.preview-music[data-style="retro90s"] .p-music-btn {
+    width: 34px !important;
+    height: 26px !important;
+    border-radius: 0 !important;
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-right: 2px solid #404040 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset -1px -1px 0 #808080;
+}
+
+.widget-card[data-style="retro90s"] .ctrl-btn:active,
+.preview-music[data-style="retro90s"] .p-music-btn:active {
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+
+.widget-card[data-style="retro90s"] .ctrl-btn.play-btn,
+.preview-music[data-style="retro90s"] .p-music-btn.play {
+    width: 40px !important;
+    height: 26px !important;
+}
+
+/* === CLOCK: RETRO DIGITAL LED MONITOR === */
+
+.clock-card[data-style="retro90s"] {
+    width: 310px !important;
+    height: 178px !important;
+}
+
+.preview-clock[data-style="retro90s"] {
+    width: 280px !important;
+    height: 164px !important;
+}
+
+.clock-card[data-style="retro90s"] .clock-body,
+.preview-clock[data-style="retro90s"] .preview-clock-body {
+    flex: 1;
+    width: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 4px 6px 6px !important;
+}
+
+.clock-card[data-style="retro90s"] .clock-header,
+.preview-clock[data-style="retro90s"] .p-clock-header {
+    width: 100%;
+    margin-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 8px;
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 88%, #000000);
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    font-size: 11px !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-color, var(--preview-text)) !important;
+}
+
+.clock-card[data-style="retro90s"] .clock-header::before,
+.preview-clock[data-style="retro90s"] .p-clock-header::before {
+    content: 'LOCAL TIME';
+    font-size: 9px;
+    opacity: 0.65;
+    letter-spacing: 1.2px;
+}
+
+.clock-card[data-style="retro90s"] .clock-time,
+.preview-clock[data-style="retro90s"] .p-clock-time {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color-2, var(--preview-bg-2)) !important;
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+    box-shadow: inset 1px 1px 0 #000000;
+    font-size: 56px !important;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-color, var(--preview-accent)) !important;
+}
+
+.preview-clock[data-style="retro90s"] .p-clock-time {
+    font-size: 48px !important;
+}
+
+.clock-card[data-style="retro90s"] .time-colon,
+.preview-clock[data-style="retro90s"] .time-colon {
+    color: var(--accent-color, var(--preview-accent));
+    margin: 0 3px;
+}
+
+/* === CALENDAR: RETRO KEYPAD GRID === */
+
+.widget-card[data-style="retro90s"]:has(.days-grid) {
+    width: 364px !important;
+    height: 279px !important;
+}
+
+#preview-calendar[data-style="retro90s"] {
+    width: 310px !important;
+    height: 225px !important;
+}
+
+.widget-card[data-style="retro90s"]:has(.days-grid) .widget-body,
+#preview-calendar[data-style="retro90s"] .preview-cal-body {
+    flex: 1;
+    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 4px 6px 6px !important;
+}
+
+.widget-card[data-style="retro90s"] .big-day,
+.widget-card[data-style="retro90s"] .weekday,
+#preview-calendar[data-style="retro90s"] .p-day,
+#preview-calendar[data-style="retro90s"] .p-weekday {
+    display: none !important;
+}
+
+.widget-card[data-style="retro90s"] .left-panel,
+#preview-calendar[data-style="retro90s"] .p-left {
+    width: 100% !important;
+    height: auto !important;
+    padding: 4px 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 88%, #000000);
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+
+.widget-card[data-style="retro90s"] .left-panel::after,
+#preview-calendar[data-style="retro90s"] .p-left::after {
+    content: attr(data-year);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-color, var(--preview-text));
+}
+
+.widget-card[data-style="retro90s"] .month,
+#preview-calendar[data-style="retro90s"] .p-month {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase;
+    color: var(--text-color, var(--preview-text)) !important;
+}
+
+.widget-card[data-style="retro90s"] .month::after {
+    content: attr(data-year);
+    color: var(--text-color, var(--preview-text));
+}
+
+.widget-card[data-style="retro90s"] .right-panel {
+    width: 100% !important;
+    flex: 1;
+    padding-left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.widget-card[data-style="retro90s"] .weekdays-header {
+    width: 100%;
+    gap: 4px !important;
+}
+
+.widget-card[data-style="retro90s"] .weekdays-header span {
+    height: 22px;
+    margin-bottom: 0 !important;
+    opacity: 1 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color-1, var(--preview-bg-1));
+    color: var(--text-color, var(--preview-text));
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080;
+}
+
+.widget-card[data-style="retro90s"] .days-grid {
+    width: 100%;
+    flex: 1;
+    gap: 4px !important;
+}
+
+.widget-card[data-style="retro90s"] .days-grid span {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color-1, var(--preview-bg-1));
+    color: var(--accent-color, var(--preview-accent));
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080;
+}
+
+.widget-card[data-style="retro90s"] .days-grid span.empty {
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 84%, #000000);
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    box-shadow: none;
+}
+
+.widget-card[data-style="retro90s"] .days-grid span.today {
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 88%, #000000) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+    outline: 1.5px solid var(--accent-color, var(--preview-accent));
+    outline-offset: -3px;
+    box-shadow: inset 1px 1px 0 #808080;
+}
+
+#preview-calendar[data-style="retro90s"] .p-right {
+    width: 100% !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px !important;
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 88%, #000000);
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+
+/* === POMODORO: CLASSIC OS TABBED DIALOG === */
+
+.pomodoro-card[data-style="retro90s"] {
+    width: 334px !important;
+    height: 249px !important;
+}
+
+#preview-pomodoro[data-style="retro90s"] {
+    width: 310px !important;
+    height: 235px !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .pomodoro-body,
+#preview-pomodoro[data-style="retro90s"] .preview-pomo-body {
+    flex: 1;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+        "tabs tabs"
+        "screen screen"
+        "progress progress"
+        "start tools";
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 4px 6px 6px !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .mode-pills,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-pills {
+    grid-area: tabs;
+    width: 100%;
+    display: flex !important;
+    align-items: flex-end;
+    gap: 2px;
+    border-bottom: 2px solid #ffffff;
+    padding: 0 2px;
+    margin: 0 !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .mode-btn,
+#preview-pomodoro[data-style="retro90s"] .p-pill {
+    flex: 1;
+    text-align: center;
+    font-family: inherit !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 4px 6px !important;
+    border-radius: 0 !important;
+    background: color-mix(in srgb, var(--bg-color-1, var(--preview-bg-1)) 88%, #000000) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-right: 2px solid #404040 !important;
+    border-bottom: none !important;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.pomodoro-card[data-style="retro90s"] .mode-btn.active,
+#preview-pomodoro[data-style="retro90s"] .p-pill.active {
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    font-weight: 900 !important;
+    opacity: 1;
+    padding-top: 6px !important;
+    margin-bottom: -2px;
+    padding-bottom: 6px !important;
+    position: relative;
+    z-index: 2;
+}
+
+.pomodoro-card[data-style="retro90s"] .timer-display,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-time {
+    grid-area: screen;
+    width: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 10px;
+    background: var(--bg-color-2, var(--preview-bg-2)) !important;
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+    box-shadow: inset 1px 1px 0 #000000;
+    font-size: 50px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    color: var(--accent-color, var(--preview-accent)) !important;
+}
+
+#preview-pomodoro[data-style="retro90s"] .p-pomo-time {
+    font-size: 44px !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .timer-display .time-colon,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-time .time-colon {
+    color: var(--accent-color, var(--preview-accent));
+    margin: 0 2px;
+}
+
+.pomodoro-card[data-style="retro90s"] .cycle-indicator,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-round {
+    grid-area: screen;
+    align-self: end;
+    justify-self: end;
+    margin: 0 10px 6px 0 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-color, var(--preview-accent)) !important;
+    opacity: 0.9;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.pomodoro-card[data-style="retro90s"] .progress-track,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-track {
+    grid-area: progress;
+    width: 100% !important;
+    height: 14px !important;
+    border-radius: 0 !important;
+    background: var(--bg-color-2, var(--preview-bg-2)) !important;
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+    padding: 2px !important;
+    margin: 0 !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .progress-fill,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-fill {
+    height: 100% !important;
+    border-radius: 0 !important;
+    background: repeating-linear-gradient(90deg,
+            var(--accent-color, var(--preview-accent)) 0px,
+            var(--accent-color, var(--preview-accent)) 8px,
+            transparent 8px,
+            transparent 11px) !important;
+}
+
+#preview-pomodoro[data-style="retro90s"] .p-pomo-fill {
+    width: 55% !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .btn-main,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-btn {
+    grid-area: start;
+    width: 100% !important;
+    height: 28px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-right: 2px solid #404040 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset -1px -1px 0 #808080;
+    cursor: pointer;
+}
+
+.pomodoro-card[data-style="retro90s"] .btn-main:active,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-btn:active {
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .bottom-controls,
+#preview-pomodoro[data-style="retro90s"] .p-pomo-controls {
+    grid-area: tools;
+    display: flex !important;
+    align-items: center;
+    gap: 4px !important;
+    margin: 0 !important;
+}
+
+.pomodoro-card[data-style="retro90s"] .circle-btn,
+#preview-pomodoro[data-style="retro90s"] .p-circle {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color-1, var(--preview-bg-1)) !important;
+    color: var(--text-color, var(--preview-text)) !important;
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-right: 2px solid #404040 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset -1px -1px 0 #808080;
+}
+
+.pomodoro-card[data-style="retro90s"] .circle-btn:active,
+#preview-pomodoro[data-style="retro90s"] .p-circle:active {
+    border-top: 2px solid #404040 !important;
+    border-left: 2px solid #404040 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+}
